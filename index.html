@@ -1,0 +1,1665 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Family Tracker" />
+    <link rel="apple-touch-icon" href="assets/logo-ex8.jpg" />
+    <link rel="icon" href="assets/logo-ex8.jpg" />
+    <title>Family Tracker — Web Version</title>
+    <link rel="stylesheet" href="assets/hatch-maps.css" />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+      :root {
+        color-scheme: light;
+        --bg: #F7F5F0; --surface: #ffffff; --surface-2: #EFF4F1;
+        --text: #1C2321; --dim: #5B6B66; --border: #DDE8E3;
+        --accent: #0F766E; --on-accent: #ffffff;
+        --accent-soft: #E6F0ED; --accent-soft-text: #115E59;
+        --danger: #B91C1C; --danger-soft: #FEF2F2; --danger-border: #FECACA;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --bg: #0f0f0f; --surface: #1a1a1a; --surface-2: #242424;
+          --text: #f0f0f0; --dim: #9ca3af; --border: #2d2d2d;
+          --accent: #2dd4bf; --on-accent: #042f2e;
+          --accent-soft: #123B36; --accent-soft-text: #5EEAD4;
+          --danger: #FCA5A5; --danger-soft: #3B1D1D; --danger-border: #7F1D1D;
+        }
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0f0f0f; --surface: #1a1a1a; --surface-2: #242424;
+        --text: #f0f0f0; --dim: #9ca3af; --border: #2d2d2d;
+        --accent: #2dd4bf; --on-accent: #042f2e;
+        --accent-soft: #123B36; --accent-soft-text: #5EEAD4;
+        --danger: #FCA5A5; --danger-soft: #3B1D1D; --danger-border: #7F1D1D;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--bg); color: var(--text);
+        font-family: system-ui, -apple-system, sans-serif;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      h1, h2, h3, h4, .outfit { font-family: Outfit, system-ui, sans-serif; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      button { cursor: pointer; font-family: inherit; }
+      input, select, textarea { color: var(--text); caret-color: var(--accent); font-family: inherit; }
+      input::placeholder, textarea::placeholder { color: var(--dim); opacity: .85; }
+      a { color: var(--accent); }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+      .btn-accent { background: var(--accent); color: var(--on-accent); border: none; border-radius: 999px; font-weight: 700; }
+      .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 999px; font-weight: 700; }
+      .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); border-radius: 999px; font-weight: 700; }
+      .input { width: 100%; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 10px 12px; font-size: 15px; }
+      .field-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+      .dim { color: var(--dim); }
+      .icon-btn { width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+      .nav-btn { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; flex: 1; min-height: 52px; background: none; border: none; font-size: 11px; }
+      .badge { position: absolute; top: 4px; right: 6px; background: #DC2626; color: #fff; font-size: 10px; font-weight: 800; border-radius: 999px; min-width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+      .swatch { width: 40px; height: 40px; border-radius: 999px; border: 4px solid transparent; padding: 0; }
+      .chip { border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; font-size: 14px; padding: 8px 14px; }
+      video.guide-vid { width: 100%; border-radius: 16px; display: block; background: #000; aspect-ratio: 720 / 1280; }
+      .map-frame { position: relative; overflow: hidden; width: 100%; }
+      .map-spin { position: absolute; transform-origin: center center; }
+      .logo-anim-wrap { position: relative; display: block; width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--border); overflow: hidden; flex-shrink: 0; }
+      .logo-anim-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 900ms ease-in-out; }
+      @media (prefers-reduced-motion: reduce) { .logo-anim-wrap img { transition: none; } }
+      .toast { background: var(--accent-soft); color: var(--text); border-radius: 12px; padding: 8px 12px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; }
+      .overlay-bg { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; }
+      .kbd-link { word-break: break-all; }
+      .share-link-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; font-size: 14px; }
+      .hdr-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 768px; margin: 0 auto; }
+      .hdr-title { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 auto; }
+      .hdr-btns { display: flex; gap: 8px; flex-shrink: 0; }
+      @media (max-width: 600px) {
+        .hdr-row { flex-wrap: wrap; }
+        .hdr-btns { margin-left: auto; }
+        .hdr-btns .icon-btn { width: 40px; height: 40px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="backdrop-root" style="min-height:100dvh;">
+      <header style="position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 16px calc(12px) 16px;padding-top:calc(12px + env(safe-area-inset-top));">
+        <div class="hdr-row">
+          <div class="hdr-title">
+            <span id="header-logo"></span>
+            <div style="min-width:0;">
+              <h1 id="circle-name" style="font-size:22px;line-height:1.15;font-weight:800;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">My Family</h1>
+              <p id="circle-sub" class="dim" style="font-size:13px;margin:2px 0 0;">Web version • Free &amp; fully unlocked</p>
+            </div>
+          </div>
+          <div class="hdr-btns">
+            <button id="btn-theme" class="icon-btn" aria-label="Change appearance (system, light, dark)">🌗</button>
+            <button id="btn-share-top" class="icon-btn" aria-label="Share this app">🔗</button>
+            <button id="btn-guide-top" class="icon-btn" aria-label="Help and step-by-step guide">📖</button>
+            <button id="btn-history-top" class="icon-btn" aria-label="History">🕐</button>
+            <button id="btn-settings-top" class="icon-btn" aria-label="Settings">⚙️</button>
+          </div>
+        </div>
+        <div style="max-width:768px;margin:0 auto;">
+          <div id="notice-slot"></div>
+          <div id="safety-banner-slot"></div>
+        </div>
+      </header>
+
+      <main id="view" style="padding:0 16px 110px;max-width:768px;margin:0 auto;width:100%;"></main>
+
+      <nav id="bottom-nav" aria-label="Main" style="position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;padding:0 4px;background:var(--surface);border-top:1px solid var(--border);padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));"></nav>
+    </div>
+
+    <div id="overlay-slot"></div>
+
+    <script src="assets/hatch-maps.js"></script>
+    <script src="assets/map_helpers.js"></script>
+    <script>
+    "use strict";
+    /* ============================================================
+       Family Tracker — Web Version
+       A device-local copy of the Family Tracker app for iPhone,
+       iPad and any browser. Everything you enter is kept in this
+       browser, on this device only — there is no account and no
+       server copy, and nothing syncs to other phones. The Android
+       app is the version with true background protection.
+       Guide & demo use sample people only: Sam, Jamie and Casey
+       Sample, with 250-555 numbers. No real family information.
+       ============================================================ */
+
+    // ---------- Permanent share links (GitHub, under the owner's account) ----------
+    var ANDROID_URL = "https://github.com/CryptoDabber710/family-tracker";
+    var WEB_URL = "https://cryptodabber710.github.io/family-tracker/";
+    var SHARE_TEXT = "Family Tracker — our family safety app (free, no ads, no sign-up):\n\n📱 Android — tap this one to download the app file (no zip, nothing to unpack):\n" + ANDROID_URL + "\n\n🍎 iPhone & iPad — tap this one for the web version, then add it to your home screen:\n" + WEB_URL;
+
+    // ---------- Small helpers ----------
+    function $(sel, root) { return (root || document).querySelector(sel); }
+    function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    function initials(name) { return String(name || "?").split(" ").map(function (w) { return w[0] || ""; }).join("").slice(0, 2).toUpperCase(); }
+    function timeAgo(iso) {
+      if (!iso) return "No location yet";
+      var diff = Date.now() - new Date(iso).getTime();
+      var mins = Math.floor(diff / 60000);
+      if (mins < 1) return "Just now";
+      if (mins < 60) return mins + "m ago";
+      var hrs = Math.floor(mins / 60);
+      if (hrs < 24) return hrs + "h ago";
+      return Math.floor(hrs / 24) + "d ago";
+    }
+    function fmtTime(iso) { return new Date(iso).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
+    function batteryIcon(level) { if (level == null) return "🔋 —"; if (level <= 15) return "🪫 " + level + "%"; return "🔋 " + level + "%"; }
+    function mapsLink(lat, lng, label) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(label + " " + lat + "," + lng); }
+    function directionsLink(lat, lng) { return "https://www.google.com/maps/dir/?api=1&destination=" + lat + "," + lng; }
+    function alertEmoji(type) { return type === "sos" ? "🚨" : type === "crash" ? "💥" : type === "no_response" ? "📵" : type === "arrived" ? "🟢" : type === "left" ? "🟡" : type === "checkin" ? "✅" : type === "low_battery" ? "🪫" : "🔔"; }
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      var R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLng = (lng2 - lng1) * Math.PI / 180;
+      var a = Math.pow(Math.sin(dLat / 2), 2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.pow(Math.sin(dLng / 2), 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+    function haversineM(lat1, lng1, lat2, lng2) { return haversineKm(lat1, lng1, lat2, lng2) * 1000; }
+    function fmtDistance(km) { return km < 1 ? Math.round(km * 1000) + " m away" : km.toFixed(km < 10 ? 1 : 0) + " km away"; }
+    function fmtCountdown(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); var m = Math.floor(s / 60); var r = s % 60; return m > 0 ? m + ":" + String(r).padStart(2, "0") : r + "s"; }
+    function compassPoint(deg) { var pts = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]; return pts[Math.round((((deg % 360) + 360) % 360) / 45) % 8]; }
+
+    var COLORS = ["#0F766E", "#2563EB", "#D97706", "#DC2626", "#7C3AED", "#DB2777", "#059669", "#EA580C", "#0891B2", "#4F46E5"];
+    var QUICK_MSGS = ["I'm on my way 🚗", "I'm here 📍", "Running late ⏰", "Need a ride 🙏", "Call me 📞", "I'm safe ✅", "Leaving now 👋", "At home 🏠"];
+    var PLACE_ICONS = ["🏠", "🏢", "🎓", "🏥", "🛒", "⛪", "🏋️", "📍", "🏫", "💼"];
+
+    // ---------- App state (this device only) ----------
+    var STATE_KEY = "family-tracker-web-state-v1";
+    var DEFAULT_SETTINGS = {
+      circleName: "My Family", historyDays: 30, lowBatteryThreshold: 20, sharePrecision: "exact",
+      themeMode: "system", deviceNotifications: true, notifyArrivals: true, notifyChat: false,
+      crashDetection: false, crashCountdownSeconds: 60, safetyCheckMinutes: 30
+    };
+    var state = loadState();
+    function loadState() {
+      try {
+        var raw = localStorage.getItem(STATE_KEY);
+        if (raw) {
+          var p = JSON.parse(raw);
+          if (p && Array.isArray(p.members) && Array.isArray(p.places)) {
+            return {
+              seq: typeof p.seq === "number" ? p.seq : 1000,
+              members: p.members, places: p.places,
+              pings: Array.isArray(p.pings) ? p.pings : [],
+              alerts: Array.isArray(p.alerts) ? p.alerts : [],
+              messages: Array.isArray(p.messages) ? p.messages : [],
+              settings: Object.assign({}, DEFAULT_SETTINGS, p.settings || {})
+            };
+          }
+        }
+      } catch (e) { /* fall through to a fresh, empty circle */ }
+      return { seq: 1, members: [], places: [], pings: [], alerts: [], messages: [], settings: Object.assign({}, DEFAULT_SETTINGS) };
+    }
+    function saveState() {
+      try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); }
+      catch (e) { setNotice("Couldn't save on this device (its storage may be full) — changes still apply until the page is closed."); }
+    }
+    function nextId() { state.seq += 1; return state.seq; }
+    function nowIso() { return new Date().toISOString(); }
+    function me() { return state.members.find(function (m) { return m.isMe; }) || state.members[0] || null; }
+    function unreadCount() { return state.alerts.filter(function (a) { return !a.isRead; }).length; }
+
+    // ---------- Alerts / messages (same rules as the full app) ----------
+    function addAlert(memberId, memberName, placeId, placeName, type, message) {
+      var a = { id: nextId(), memberId: memberId, memberName: memberName, placeId: placeId, placeName: placeName, type: type, message: message, isRead: false, createdAt: nowIso() };
+      state.alerts.unshift(a);
+      if (state.alerts.length > 300) state.alerts.length = 300;
+      maybeNotify(a);
+      return a;
+    }
+    function addMessage(memberId, memberName, text, kind) {
+      var m = { id: nextId(), memberId: memberId, memberName: memberName, text: text, kind: kind, createdAt: nowIso() };
+      state.messages.push(m);
+      if (state.messages.length > 300) state.messages.splice(0, state.messages.length - 300);
+      return m;
+    }
+    function deviceNotify(title, body, urgent) {
+      try {
+        if (!("Notification" in window) || Notification.permission !== "granted") return;
+        if (!state.settings.deviceNotifications) return;
+        var n = new Notification(title, { body: body, requireInteraction: !!urgent });
+        n.onclick = function () { window.focus(); n.close(); };
+      } catch (e) { /* best-effort */ }
+      if (urgent) { try { if (navigator.vibrate) navigator.vibrate([300, 100, 300, 100, 600]); } catch (e) {} }
+    }
+    function maybeNotify(a) {
+      var urgent = a.type === "sos" || a.type === "crash" || a.type === "no_response";
+      var placeAlert = a.type === "arrived" || a.type === "left" || a.type === "low_battery";
+      if (urgent) deviceNotify("🚨 " + state.settings.circleName, a.message, true);
+      else if (placeAlert && state.settings.notifyArrivals) deviceNotify(state.settings.circleName, a.message, false);
+      else if (a.type === "checkin") deviceNotify(state.settings.circleName, a.message, false);
+    }
+
+    // Log a location: updates the pin, works out the current Place, and
+    // creates arrival / departure / check-in / low-battery alerts.
+    function logLocation(member, lat, lng, address, batteryLevel, note, kind) {
+      var currentPlace = null, bestDist = Infinity;
+      state.places.forEach(function (p) {
+        var d = haversineM(lat, lng, p.lat, p.lng);
+        if (d <= p.radiusMeters && d < bestDist) { bestDist = d; currentPlace = p; }
+      });
+      var placeName = currentPlace ? currentPlace.name : "";
+      var prevPlaceName = member.lastPlaceName || "";
+      state.pings.unshift({ id: nextId(), memberId: member.id, lat: lat, lng: lng, address: address || "", placeName: placeName, batteryLevel: batteryLevel, note: note || "", kind: kind, createdAt: nowIso() });
+      if (state.pings.length > 500) state.pings.length = 500;
+      member.lastLat = lat; member.lastLng = lng; member.lastAddress = address || "";
+      member.lastPlaceName = placeName; member.lastSeenAt = nowIso();
+      if (batteryLevel != null) member.batteryLevel = batteryLevel;
+      if (currentPlace && prevPlaceName !== currentPlace.name && currentPlace.notifyArrive) {
+        addAlert(member.id, member.name, currentPlace.id, currentPlace.name, "arrived", member.name + " arrived at " + currentPlace.name);
+      }
+      if (!currentPlace && prevPlaceName) {
+        var left1 = state.places.find(function (p) { return p.name === prevPlaceName; });
+        if (left1 && left1.notifyLeave) addAlert(member.id, member.name, left1.id, left1.name, "left", member.name + " left " + left1.name);
+      } else if (currentPlace && prevPlaceName && prevPlaceName !== currentPlace.name) {
+        var left2 = state.places.find(function (p) { return p.name === prevPlaceName; });
+        if (left2 && left2.notifyLeave) addAlert(member.id, member.name, left2.id, left2.name, "left", member.name + " left " + left2.name);
+      }
+      if (kind === "checkin") {
+        addAlert(member.id, member.name, null, placeName, "checkin", note ? member.name + " checked in: " + note : member.name + " checked in" + (placeName ? " at " + placeName : ""));
+      }
+      if (batteryLevel != null && batteryLevel <= state.settings.lowBatteryThreshold) {
+        addAlert(member.id, member.name, null, "", "low_battery", member.name + "'s battery is low (" + batteryLevel + "%)");
+      }
+      saveState();
+    }
+
+    function sendSOS(member, kind, message) {
+      var isCrash = kind === "crash";
+      var msg = message || (isCrash ? "Possible crash detected — " + member.name + " did not respond to the check-in prompt" : member.name + " sent an SOS — needs help now");
+      addAlert(member.id, member.name, null, "", isCrash ? "crash" : "sos", msg);
+      addMessage(member.id, member.name, isCrash ? "🚨 CRASH ALERT: " + msg : "🚨 SOS: " + msg, "sos");
+      saveState();
+    }
+
+    // ---------- Design (this device only — never changes anyone else's app) ----------
+    var LOGOS = [
+      { id: "ex8", label: "Example 8 · Letters on a dark strip", src: "assets/logo-ex8.jpg" },
+      { id: "named", label: "Name under the artwork", src: "assets/logo-named.jpg" },
+      { id: "style1", label: "Style 1 · Blue banner", src: "assets/logo-style1.jpg" },
+      { id: "style2", label: "Style 2 · Big outlined letters", src: "assets/logo-style2.jpg" },
+      { id: "style3", label: "Style 3 · Name across the top", src: "assets/logo-style3.jpg" },
+      { id: "style4", label: "Style 4 · White pill badge", src: "assets/logo-style4.jpg" },
+      { id: "ex5", label: "Example 5 · Banner with pin", src: "assets/logo-ex5.jpg" },
+      { id: "ex6", label: "Example 6 · White banner", src: "assets/logo-ex6.jpg" },
+      { id: "ex7", label: "Example 7 · Blue letters, white outline", src: "assets/logo-ex7.jpg" },
+      { id: "c", label: "Map & home · No name", src: "assets/logo-c.jpg" },
+      { id: "a", label: "Family in the pin", src: "assets/logo-a.jpg" },
+      { id: "b", label: "Shield & pin", src: "assets/logo-b.jpg" },
+      { id: "d", label: "Radar heart", src: "assets/logo-d.jpg" }
+    ];
+    var PRESETS = [
+      { id: "classic", name: "Classic", blurb: "The app's original teal & warm grey", light: { bg: "#F7F5F0", surface: "#FFFFFF", surface2: "#EFF4F1", text: "#1C2321", dim: "#5B6B66", border: "#DDE8E3", accent: "#0F766E", onAccent: "#FFFFFF", accentSoft: "#E6F0ED", accentSoftText: "#115E59" }, dark: { bg: "#0F0F0F", surface: "#1A1A1A", surface2: "#242424", text: "#F0F0F0", dim: "#9CA3AF", border: "#2D2D2D", accent: "#2DD4BF", onAccent: "#042F2E", accentSoft: "#123B36", accentSoftText: "#5EEAD4" } },
+      { id: "midnight", name: "Midnight", blurb: "Deep navy blues, calm and sharp", light: { bg: "#EEF1F8", surface: "#FFFFFF", surface2: "#E2E8F5", text: "#131A2A", dim: "#4C5A75", border: "#C9D4EC", accent: "#1D4ED8", onAccent: "#FFFFFF", accentSoft: "#E0E9FB", accentSoftText: "#1E40AF" }, dark: { bg: "#070C1A", surface: "#0E1628", surface2: "#16223C", text: "#E8EDF9", dim: "#93A5C4", border: "#22345A", accent: "#60A5FA", onAccent: "#0A1633", accentSoft: "#14264A", accentSoftText: "#BFDBFE" } },
+      { id: "amber", name: "Warm Amber", blurb: "Cosy cream and honey tones", light: { bg: "#FBF4E4", surface: "#FFFDF6", surface2: "#F5EAD0", text: "#2A2015", dim: "#6B5B3E", border: "#EADFC2", accent: "#B45309", onAccent: "#FFFFFF", accentSoft: "#F7E8C8", accentSoftText: "#92400E" }, dark: { bg: "#171008", surface: "#241A0E", surface2: "#322412", text: "#F7EDD8", dim: "#C4A97A", border: "#4A3820", accent: "#F59E0B", onAccent: "#2A1A00", accentSoft: "#3D2C10", accentSoftText: "#FCD34D" } },
+      { id: "forest", name: "Forest", blurb: "Fresh greens, like a walk in the woods", light: { bg: "#EEF5EC", surface: "#FFFFFF", surface2: "#E0EDDC", text: "#16241A", dim: "#4E6353", border: "#CBE0C8", accent: "#15803D", onAccent: "#FFFFFF", accentSoft: "#DCF0E2", accentSoftText: "#166534" }, dark: { bg: "#0A140D", surface: "#122016", surface2: "#1B2E20", text: "#E9F4EA", dim: "#9DB8A4", border: "#274435", accent: "#4ADE80", onAccent: "#052E12", accentSoft: "#14301F", accentSoftText: "#BBF7D0" } },
+      { id: "sunset", name: "Sunset", blurb: "Warm coral and peach glow", light: { bg: "#FDF0EC", surface: "#FFFFFF", surface2: "#FBE3DA", text: "#2B1710", dim: "#7A5546", border: "#F3D2C4", accent: "#EA580C", onAccent: "#FFFFFF", accentSoft: "#FDE8DC", accentSoftText: "#9A3412" }, dark: { bg: "#190C0A", surface: "#281310", surface2: "#38201A", text: "#FBEAE4", dim: "#C79A8C", border: "#553127", accent: "#FB923C", onAccent: "#331303", accentSoft: "#40200F", accentSoftText: "#FED7AA" } },
+      { id: "mono", name: "Mono", blurb: "Clean black & white, no colour fuss", light: { bg: "#F4F4F4", surface: "#FFFFFF", surface2: "#E9E9E9", text: "#111111", dim: "#4B4B4B", border: "#D4D4D4", accent: "#262626", onAccent: "#FFFFFF", accentSoft: "#E5E5E5", accentSoftText: "#171717" }, dark: { bg: "#0A0A0A", surface: "#161616", surface2: "#222222", text: "#FAFAFA", dim: "#B5B5B5", border: "#333333", accent: "#FAFAFA", onAccent: "#111111", accentSoft: "#262626", accentSoftText: "#FAFAFA" } }
+    ];
+    var DESIGN_KEY = "family-tracker-design-v1";
+    var MY_MIX_ID = "mymix";
+    var DEFAULT_DESIGN = { preset: "classic", accent: null, logo: "ex8", backdrop: null, backdropStrength: 45, textSize: "standard", highContrast: false, mixerImages: [], mixSamples: [], selectedMixIndex: null, customMix: null, animateLogo: false };
+    var design = loadDesign();
+    function dataUrlArray(v, max) { if (!Array.isArray(v)) return []; return v.filter(function (x) { return typeof x === "string" && x.indexOf("data:image/") === 0; }).slice(0, max); }
+    function loadDesign() {
+      try {
+        var raw = localStorage.getItem(DESIGN_KEY);
+        if (!raw) return Object.assign({}, DEFAULT_DESIGN);
+        var p = JSON.parse(raw);
+        var customMix = typeof p.customMix === "string" && p.customMix.indexOf("data:image/") === 0 ? p.customMix : null;
+        var mixSamples = dataUrlArray(p.mixSamples, 6);
+        return {
+          preset: PRESETS.some(function (x) { return x.id === p.preset; }) ? p.preset : "classic",
+          accent: typeof p.accent === "string" && /^#[0-9a-fA-F]{6}$/.test(p.accent) ? p.accent : null,
+          logo: LOGOS.some(function (x) { return x.id === p.logo; }) || (p.logo === MY_MIX_ID && customMix) ? p.logo : "ex8",
+          backdrop: typeof p.backdrop === "string" && p.backdrop.indexOf("data:image/") === 0 ? p.backdrop : null,
+          backdropStrength: typeof p.backdropStrength === "number" && p.backdropStrength >= 0 && p.backdropStrength <= 100 ? Math.round(p.backdropStrength) : 45,
+          textSize: p.textSize === "large" || p.textSize === "xlarge" ? p.textSize : "standard",
+          highContrast: p.highContrast === true,
+          mixerImages: dataUrlArray(p.mixerImages, 4),
+          mixSamples: mixSamples,
+          selectedMixIndex: typeof p.selectedMixIndex === "number" && p.selectedMixIndex >= 0 && p.selectedMixIndex < mixSamples.length ? p.selectedMixIndex : null,
+          customMix: customMix,
+          animateLogo: p.animateLogo === true
+        };
+      } catch (e) { return Object.assign({}, DEFAULT_DESIGN); }
+    }
+    function saveDesign() { try { localStorage.setItem(DESIGN_KEY, JSON.stringify(design)); } catch (e) { setNotice("Couldn't save that design change on this device (its storage may be full)."); } }
+    function updateDesign(patch) { design = Object.assign({}, design, patch); saveDesign(); applyDesign(); renderHeader(); }
+    function onAccentFor(hex) {
+      var n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+      return (0.2126 * r + 0.7152 * g + 0.0722 * b) > 165 ? "#1C2321" : "#FFFFFF";
+    }
+    function currentLogo() {
+      if (design.logo === MY_MIX_ID && design.customMix) return { id: MY_MIX_ID, label: "My Mix", src: design.customMix };
+      return LOGOS.find(function (l) { return l.id === design.logo; }) || LOGOS[0];
+    }
+    function effectiveDark() {
+      var mode = state.settings.themeMode;
+      if (mode === "dark") return true;
+      if (mode === "light") return false;
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+    function applyDesign() {
+      var preset = PRESETS.find(function (p) { return p.id === design.preset; }) || PRESETS[0];
+      var dark = effectiveDark();
+      var base = dark ? preset.dark : preset.light;
+      var pal = Object.assign({}, base);
+      if (design.accent) {
+        pal.accent = design.accent;
+        pal.accentSoft = "color-mix(in srgb, " + design.accent + " 14%, " + base.surface + ")";
+        pal.accentSoftText = "color-mix(in srgb, " + design.accent + " 72%, " + base.text + ")";
+        pal.onAccent = onAccentFor(design.accent);
+      }
+      if (design.highContrast) {
+        pal.text = dark ? "#FFFFFF" : "#000000";
+        pal.dim = dark ? "#D9DEDB" : "#39423D";
+        pal.border = dark ? "#8A938E" : "#71807A";
+      }
+      var root = document.documentElement;
+      var vars = { "--bg": pal.bg, "--surface": pal.surface, "--surface-2": pal.surface2, "--text": pal.text, "--dim": pal.dim, "--border": pal.border, "--accent": pal.accent, "--on-accent": pal.onAccent, "--accent-soft": pal.accentSoft, "--accent-soft-text": pal.accentSoftText };
+      if (dark) { vars["--danger"] = "#FCA5A5"; vars["--danger-soft"] = "#3B1D1D"; vars["--danger-border"] = "#7F1D1D"; }
+      else { vars["--danger"] = "#B91C1C"; vars["--danger-soft"] = "#FEF2F2"; vars["--danger-border"] = "#FECACA"; }
+      Object.keys(vars).forEach(function (k) { root.style.setProperty(k, vars[k]); });
+      if (state.settings.themeMode === "system") root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", state.settings.themeMode);
+      var bd = $("#backdrop-root");
+      if (bd) {
+        var dimPct = 100 - design.backdropStrength;
+        bd.style.backgroundColor = "var(--bg)";
+        bd.style.backgroundImage = design.backdrop ? "linear-gradient(color-mix(in srgb, var(--bg) " + dimPct + "%, transparent), color-mix(in srgb, var(--bg) " + dimPct + "%, transparent)), url(\"" + design.backdrop + "\")" : "";
+        bd.style.backgroundSize = "cover"; bd.style.backgroundPosition = "center top"; bd.style.backgroundAttachment = "fixed";
+        bd.style.zoom = design.textSize === "large" ? "1.12" : design.textSize === "xlarge" ? "1.25" : "";
+      }
+      try {
+        var link = document.querySelector("link[rel~='icon']");
+        if (link) { link.setAttribute("href", currentLogo().src); }
+      } catch (e) {}
+    }
+
+    // ---------- Navigation / rendering shell ----------
+    var view = "map";
+    var notice = "";
+    var pendingConfirm = null;
+    var selectedMemberId = null;
+    var mapUnavailable = false;
+    var mapExpanded = false;
+    var mapRotateMode = (function () { try { var v = localStorage.getItem("family-tracker-map-rotate-v1"); return v === "compass" || v === "screen" ? v : "off"; } catch (e) { return "off"; } })();
+    var heading = 0, screenAngle = 0, headingSmooth = null;
+    var logoAnimIdx = 0, logoAnimTimer = null;
+
+    function setNotice(msg) { notice = msg || ""; renderNotice(); if (notice) { var el = $("#notice-slot"); if (el) el.scrollIntoView({ block: "nearest" }); } }
+    function renderNotice() {
+      var slot = $("#notice-slot");
+      if (!slot) return;
+      slot.innerHTML = notice ? '<div class="toast" role="status"><span>' + esc(notice) + '</span><button aria-label="Dismiss notice" onclick="setNotice(\'\')" style="background:none;border:none;font-weight:800;padding:4px 8px;color:var(--text);">✕</button></div>' : "";
+    }
+    function askConfirm(message, run) { pendingConfirm = { message: message, run: run }; renderOverlay(); }
+    function renderHeader() {
+      $("#circle-name").textContent = state.settings.circleName;
+      $("#circle-sub").textContent = state.members.length + (state.members.length === 1 ? " person" : " people") + " • " + state.places.length + " places • Web version";
+      $("#btn-theme").textContent = state.settings.themeMode === "dark" ? "🌙" : state.settings.themeMode === "light" ? "☀️" : "🌗";
+      $("#btn-theme").setAttribute("aria-label", "Appearance: " + state.settings.themeMode + ". Tap to change theme");
+      var slot = $("#header-logo");
+      var reduced = false;
+      try { reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+      if (design.animateLogo && design.mixerImages.length >= 2) {
+        var imgs = design.mixerImages.map(function (src, i) {
+          var on = reduced ? i === 0 : i === (logoAnimIdx % design.mixerImages.length);
+          return '<img src="' + src + '" alt="" aria-hidden="' + (!on) + '" style="opacity:' + (on ? 1 : 0) + '">';
+        }).join("");
+        slot.innerHTML = '<span class="logo-anim-wrap" role="img" aria-label="App logo (animated)">' + imgs + "</span>";
+        if (!logoAnimTimer && !reduced) {
+          logoAnimTimer = setInterval(function () {
+            if (!(design.animateLogo && design.mixerImages.length >= 2)) { clearInterval(logoAnimTimer); logoAnimTimer = null; return; }
+            logoAnimIdx = (logoAnimIdx + 1) % design.mixerImages.length; renderHeader();
+          }, 2800);
+        }
+      } else {
+        if (logoAnimTimer) { clearInterval(logoAnimTimer); logoAnimTimer = null; }
+        slot.innerHTML = '<img src="' + esc(currentLogo().src) + '" alt="App logo" style="width:44px;height:44px;border-radius:14px;border:1px solid var(--border);display:block;">';
+      }
+      renderNav();
+    }
+    var NAV = [["map", "Map", "🗺️"], ["people", "People", "👥"], ["places", "Places", "🏠"], ["alerts", "Alerts", "🔔"], ["chat", "Chat", "💬"], ["draw", "Draw", "✏️"], ["design", "Design", "🎨"]];
+    function renderNav() {
+      var unread = unreadCount();
+      $("#bottom-nav").innerHTML = NAV.map(function (n) {
+        var active = view === n[0];
+        return '<button class="nav-btn" data-nav="' + n[0] + '" aria-label="' + n[1] + '" style="color:' + (active ? "var(--accent)" : "var(--dim)") + ";font-weight:" + (active ? 700 : 500) + ';"><span style="font-size:20px;line-height:1;">' + n[2] + '</span><span>' + n[1] + "</span>" + (n[0] === "alerts" && unread ? '<span class="badge">' + unread + "</span>" : "") + "</button>";
+      }).join("");
+      $$("#bottom-nav [data-nav]").forEach(function (b) { b.addEventListener("click", function () { go(b.getAttribute("data-nav")); }); });
+    }
+    function go(v) { view = v; if (v !== "map") mapExpanded = false; render(); window.scrollTo(0, 0); }
+    function render() {
+      renderHeader(); renderSafetyBanner();
+      var el = $("#view");
+      if (view === "map") el.innerHTML = MapView();
+      else if (view === "people") el.innerHTML = PeopleView();
+      else if (view === "places") el.innerHTML = PlacesView();
+      else if (view === "history") el.innerHTML = HistoryView();
+      else if (view === "alerts") el.innerHTML = AlertsView();
+      else if (view === "chat") el.innerHTML = ChatView();
+      else if (view === "guide") el.innerHTML = GuideView();
+      else if (view === "settings") el.innerHTML = SettingsView();
+      else if (view === "design") el.innerHTML = DesignView();
+      else if (view === "draw") el.innerHTML = DrawView();
+      else if (view === "share") el.innerHTML = ShareView();
+      bindView();
+    }
+    function renderOverlay() {
+      var slot = $("#overlay-slot");
+      var html = "";
+      if (pendingConfirm) {
+        html += '<div class="overlay-bg" style="background:rgba(0,0,0,.55);" role="alertdialog" aria-modal="true" aria-label="Confirm"><div class="card" style="padding:20px;width:100%;max-width:380px;border-radius:24px;"><p style="font-weight:700;font-size:16px;margin:0 0 16px;">' + esc(pendingConfirm.message) + '</p><div style="display:flex;gap:8px;"><button id="confirm-yes" style="flex:1;background:#DC2626;color:#fff;border:none;border-radius:999px;font-weight:700;padding:12px;">Yes, do it</button><button id="confirm-no" class="btn-ghost" style="flex:1;padding:12px;">Cancel</button></div></div></div>';
+      }
+      if (crashPrompt) {
+        html += '<div class="overlay-bg" style="background:rgba(127,29,29,.93);z-index:70;" role="alertdialog" aria-modal="true" aria-label="Possible crash detected"><div class="card" style="padding:24px;width:100%;max-width:380px;border-radius:24px;text-align:center;"><p style="font-size:48px;margin:0 0 8px;">💥</p><p class="outfit" style="font-weight:800;font-size:20px;margin:0 0 4px;">Possible crash detected</p><p class="dim" style="font-size:14px;margin:0 0 16px;">Your phone felt a hard impact. If you don\'t answer, a crash alert with your location goes to your whole circle automatically.</p><p class="outfit" id="crash-count" style="font-weight:800;font-size:48px;margin:0 0 20px;color:var(--danger);">' + crashPrompt.secondsLeft + '</p><button id="crash-ok" style="width:100%;background:#16A34A;color:#fff;border:none;border-radius:999px;font-weight:800;padding:16px;font-size:17px;margin-bottom:8px;">I\'m OK — cancel alert</button><button id="crash-now" class="btn-ghost" style="width:100%;padding:12px;color:var(--danger);border-color:var(--danger-border);">Send alert now</button></div></div>';
+      }
+      slot.innerHTML = html;
+      var yes = $("#confirm-yes"), no = $("#confirm-no");
+      if (yes) yes.addEventListener("click", function () { var run = pendingConfirm.run; pendingConfirm = null; renderOverlay(); run(); });
+      if (no) no.addEventListener("click", function () { pendingConfirm = null; renderOverlay(); });
+      var ok = $("#crash-ok"), now = $("#crash-now");
+      if (ok) ok.addEventListener("click", function () { crashPrompt = null; renderOverlay(); setNotice("✅ Glad you're OK — crash alert cancelled."); });
+      if (now) now.addEventListener("click", function () { var m = state.members.find(function (x) { return x.id === crashPrompt.memberId; }); crashPrompt = null; renderOverlay(); if (m) fireCrashAlert(m); render(); });
+    }
+
+    // ---------- Share this app ----------
+    function shareApp() {
+      if (navigator.share) {
+        navigator.share({ title: "Family Tracker", text: SHARE_TEXT }).catch(function () { /* user closed the share sheet */ });
+      } else {
+        copyText(SHARE_TEXT, "Share message copied ✓ — paste it into any text or email to send both links.");
+      }
+    }
+    function copyText(text, okMsg) {
+      function done() { setNotice(okMsg || "Copied ✓"); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+    }
+    function fallbackCopy(text) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); ta.remove();
+      } catch (e) {}
+    }
+    function ShareView() {
+      return '<div>' +
+        '<h2 class="outfit" style="font-size:20px;font-weight:800;margin:4px 0;">🔗 Share this app</h2>' +
+        '<p class="dim" style="font-size:14px;margin:0 0 16px;">Send Family Tracker to family with the button below. It shares two permanent links that never expire and never change — when a new version comes out, the same links give people the newest version. No zip files, nothing to unpack, no sign-up.</p>' +
+        '<button onclick="shareApp()" class="btn-accent" style="width:100%;padding:14px;font-size:16px;margin-bottom:16px;">🔗 Share this app</button>' +
+        '<section class="card" style="padding:16px;margin-bottom:16px;">' +
+          '<h3 class="outfit" style="font-weight:700;margin:0 0 4px;">📱 Android — the app download</h3>' +
+          '<p class="dim" style="font-size:13px;margin:0 0 10px;">For Android phones. This opens the app\'s permanent home, where the newest app file sits as a plain download — tap the .apk file there and it installs directly. No zip, nothing to unpack.</p>' +
+          '<div class="share-link-box kbd-link" style="margin-bottom:10px;">' + esc(ANDROID_URL) + '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="' + ANDROID_URL + '" target="_blank" rel="noopener" class="btn-accent" style="padding:10px 16px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;">Open the Android download ↗</a>' +
+          '<button class="btn-ghost" style="padding:10px 16px;font-size:14px;" onclick="copyText(\'' + ANDROID_URL + '\', \'Android link copied ✓\')">Copy link</button></div>' +
+        '</section>' +
+        '<section class="card" style="padding:16px;margin-bottom:16px;">' +
+          '<h3 class="outfit" style="font-weight:700;margin:0 0 4px;">🍎 iPhone &amp; iPad — the web version</h3>' +
+          '<p class="dim" style="font-size:13px;margin:0 0 10px;">For Apple devices — this same web version. It opens in Safari and can be added to the home screen so it works like an app. Its circle stays on that device (a web page can\'t run the shared sync), and its safety features work while it\'s open — the Android app is the one with true background protection.</p>' +
+          '<div class="share-link-box kbd-link" style="margin-bottom:10px;">' + esc(WEB_URL) + '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="' + WEB_URL + '" target="_blank" rel="noopener" class="btn-accent" style="padding:10px 16px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;">Open the web version ↗</a>' +
+          '<button class="btn-ghost" style="padding:10px 16px;font-size:14px;" onclick="copyText(\'' + WEB_URL + '\', \'Web version link copied ✓\')">Copy link</button></div>' +
+        '</section>' +
+        '<section class="card" style="padding:16px;">' +
+          '<h3 class="outfit" style="font-weight:700;margin:0 0 6px;">📲 Put this web version on your home screen</h3>' +
+          '<p style="font-size:14px;margin:0 0 6px;"><strong>iPhone / iPad (Safari):</strong> tap the Share button, then <strong>Add to Home Screen</strong>, then Add. Family Tracker gets its own icon, just like an app.</p>' +
+          '<p style="font-size:14px;margin:0;"><strong>Android (Chrome):</strong> tap the ⋮ menu, then <strong>Add to Home screen</strong> (or “Install app”).</p>' +
+        '</section>' +
+      '</div>';
+    }
+
+    // ---------- Location sharing ----------
+    function shareMyLocation(member, kind, note) {
+      kind = kind || "gps"; note = note || "";
+      if (!navigator.geolocation) { setNotice("Geolocation isn't available on this device."); return; }
+      setNotice("Getting your location…");
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var finish = function (battery) {
+          logLocation(member, pos.coords.latitude, pos.coords.longitude, "", battery, note, kind);
+          setNotice("Location updated ✓");
+          render();
+        };
+        try {
+          if (navigator.getBattery) navigator.getBattery().then(function (b) { finish(Math.round(b.level * 100)); }).catch(function () { finish(null); });
+          else finish(null);
+        } catch (e) { finish(null); }
+      }, function () { setNotice("Couldn't get location — check location permission for this browser, or add it manually in People."); }, { enableHighAccuracy: true, timeout: 15000 });
+    }
+
+    // ---------- Safety check-in timer ----------
+    var SAFETY_KEY = "family-tracker-safety-check";
+    var safetyTimer = (function () {
+      try { var raw = localStorage.getItem(SAFETY_KEY); if (!raw) return null; var t = JSON.parse(raw); return typeof t.endsAt === "number" ? t : null; } catch (e) { return null; }
+    })();
+    var safetyFired = false;
+    function renderSafetyBanner() {
+      var slot = $("#safety-banner-slot");
+      if (!slot) return;
+      if (!safetyTimer) { slot.innerHTML = ""; return; }
+      var left = safetyTimer.endsAt - Date.now();
+      slot.innerHTML = '<div role="alert" style="margin-top:12px;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:12px;background:var(--danger-soft);border:1px solid var(--danger-border);"><span style="font-size:20px;">🛡️</span><span style="flex:1;font-size:14px;font-weight:600;">Safety check-in for ' + esc(safetyTimer.memberName) + ': <span style="color:var(--danger);">' + fmtCountdown(left) + '</span> left to answer</span><button id="safety-ok" style="background:#16A34A;color:#fff;border:none;border-radius:999px;font-weight:800;padding:8px 16px;font-size:14px;">I\'m OK ✓</button><button id="safety-cancel" aria-label="Cancel safety check-in" style="background:none;border:none;font-weight:800;padding:4px;">✕</button></div>';
+      var ok = $("#safety-ok"), cx = $("#safety-cancel");
+      if (ok) ok.addEventListener("click", answerSafetyCheck);
+      if (cx) cx.addEventListener("click", cancelSafetyCheck);
+    }
+    setInterval(function () {
+      if (!safetyTimer) return;
+      renderSafetyBanner();
+      if (Date.now() >= safetyTimer.endsAt && !safetyFired) {
+        safetyFired = true;
+        var t = safetyTimer;
+        var member = state.members.find(function (m) { return m.id === t.memberId; });
+        var where = member && member.lastPlaceName ? " Last known at " + member.lastPlaceName + "." : member && member.lastLat != null ? " Last known location is on the map." : "";
+        addAlert(t.memberId, t.memberName, null, "", "no_response", t.memberName + " did not answer the safety check-in — please check on them." + where);
+        addMessage(t.memberId, t.memberName, "🚨 NO RESPONSE: " + t.memberName + " missed their safety check-in." + where, "safety");
+        saveState();
+        deviceNotify("🚨 Safety check-in missed", t.memberName + " did not answer their safety check-in. The circle has been alerted.", true);
+        setNotice("🚨 " + t.memberName + " missed their safety check-in — the circle has been alerted automatically.");
+        try { localStorage.removeItem(SAFETY_KEY); } catch (e) {}
+        safetyTimer = null;
+        render();
+      }
+    }, 1000);
+    function startSafetyCheck(member) {
+      var mins = state.settings.safetyCheckMinutes;
+      safetyTimer = { memberId: member.id, memberName: member.name, endsAt: Date.now() + mins * 60000 };
+      safetyFired = false;
+      try { localStorage.setItem(SAFETY_KEY, JSON.stringify(safetyTimer)); } catch (e) {}
+      addMessage(member.id, member.name, "🛡️ " + member.name + " started a safety check-in — if there's no \"I'm OK\" in " + mins + " minutes, the circle gets an automatic alert.", "safety");
+      addAlert(member.id, member.name, null, "", "info", member.name + " started a " + mins + "-minute safety check-in");
+      saveState();
+      setNotice("🛡️ Safety check-in started for " + member.name + " — " + mins + " minutes to answer \"I'm OK\".");
+      render();
+    }
+    function answerSafetyCheck() {
+      if (!safetyTimer) return;
+      var t = safetyTimer;
+      addMessage(t.memberId, t.memberName, "✅ " + t.memberName + " checked in: I'm OK", "safety");
+      addAlert(t.memberId, t.memberName, null, "", "checkin", t.memberName + " is OK — safety check-in answered");
+      saveState();
+      try { localStorage.removeItem(SAFETY_KEY); } catch (e) {}
+      safetyTimer = null;
+      setNotice("✅ I'm OK recorded — safety check-in cancelled.");
+      render();
+    }
+    function cancelSafetyCheck() {
+      try { localStorage.removeItem(SAFETY_KEY); } catch (e) {}
+      safetyTimer = null;
+      setNotice("Safety check-in cancelled.");
+      renderSafetyBanner();
+    }
+
+    // ---------- Crash detection ----------
+    var crashPrompt = null;
+    var crashCooldownUntil = 0;
+    function fireCrashAlert(member) {
+      sendSOS(member, "crash", "");
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          logLocation(member, pos.coords.latitude, pos.coords.longitude, "", null, "Crash alert location", "gps");
+          render();
+        }, function () {}, { enableHighAccuracy: true, timeout: 8000 });
+      }
+      render();
+    }
+    setInterval(function () {
+      if (!crashPrompt) return;
+      crashPrompt.secondsLeft -= 1;
+      var el = $("#crash-count");
+      if (el) el.textContent = Math.max(0, crashPrompt.secondsLeft);
+      if (crashPrompt.secondsLeft <= 0) {
+        var member = state.members.find(function (m) { return m.id === crashPrompt.memberId; });
+        crashPrompt = null; renderOverlay();
+        if (member) fireCrashAlert(member);
+        setNotice("🚨 No answer to the crash check — crash alert sent to your circle automatically.");
+      }
+    }, 1000);
+    (function initCrashWatch() {
+      var lastMag = 0;
+      window.addEventListener("devicemotion", function (e) {
+        if (!state.settings.crashDetection) return;
+        var m = me(); if (!m) return;
+        var a = e.accelerationIncludingGravity;
+        if (!a || a.x == null || a.y == null || a.z == null) return;
+        var mag = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
+        var jerk = Math.abs(mag - lastMag);
+        lastMag = mag;
+        var now = Date.now();
+        if (now < crashCooldownUntil || crashPrompt) return;
+        if (mag > 45 || jerk > 32) {
+          crashCooldownUntil = now + 15000;
+          if (document.hidden) fireCrashAlert(m);
+          else { crashPrompt = { memberId: m.id, secondsLeft: state.settings.crashCountdownSeconds }; renderOverlay(); }
+          try { if (navigator.vibrate) navigator.vibrate([200, 80, 200]); } catch (err) {}
+        }
+      });
+    })();
+
+    // ---------- Map ----------
+    var mapHandle = null;
+    function mapPoints() {
+      var pts = [];
+      state.members.forEach(function (m) { if (m.sharingEnabled && m.lastLat != null && m.lastLng != null) pts.push({ label: m.name, lat: m.lastLat, lng: m.lastLng }); });
+      state.places.forEach(function (p) { pts.push({ label: p.icon + " " + p.name, lat: p.lat, lng: p.lng }); });
+      return pts;
+    }
+    function mountMap() {
+      var inner = $("#map-inner");
+      if (!inner) return;
+      var pts = mapPoints();
+      var showList = function () { mapUnavailable = true; render(); };
+      try {
+        if (window.MapHelpers && MapHelpers.mountMap) {
+          mapHandle = MapHelpers.mountMap(inner, { places: pts, baseStyle: effectiveDark() ? "dark" : "light" }, showList);
+          if (!mapHandle && pts.length >= 0) { /* helper returns null only on fatal errors, which already called showList */ }
+        } else { showList(); }
+      } catch (e) { showList(); }
+    }
+    function mapRotationDeg() { return mapRotateMode === "compass" ? -heading : mapRotateMode === "screen" ? -screenAngle : 0; }
+    function MapView() {
+      var m = me();
+      var pts = mapPoints();
+      var rotateLabel = mapRotateMode === "compass" ? "🧭 Rotate: compass " + Math.round(heading) + "° " + compassPoint(heading) : mapRotateMode === "screen" ? "🔄 Rotate: screen" : "🧭 Rotate: off";
+      var rot = mapRotationDeg();
+      var norm = ((rot % 360) + 360) % 360;
+      var turning = mapRotateMode !== "off";
+      var mapH = mapExpanded ? "calc(100dvh - 250px)" : "340px";
+      var mapHtml;
+      if (!mapUnavailable) {
+        mapHtml = '<div class="map-frame" style="height:' + mapH + ';min-height:' + (mapExpanded ? "320px" : "0") + ';" role="img" aria-label="' + (turning ? "Map, rotated " + Math.round(norm) + " degrees from north up" : "Map, north up") + '">' +
+          '<div class="map-spin" id="map-spin" style="inset:' + (turning ? "-21%" : "0") + ';transform:rotate(' + rot + 'deg);transition:transform 180ms linear;"><div id="map-inner" style="width:100%;height:100%;"></div></div>' +
+          (turning ? '<div style="position:absolute;top:8px;left:8px;z-index:5;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;pointer-events:none;">🧭 ' + Math.round(norm) + '°</div>' : "") +
+          (pts.length === 0 ? '<div style="position:absolute;left:16px;right:16px;bottom:16px;z-index:5;background:var(--surface);border-radius:16px;padding:12px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.18);"><p class="outfit" style="font-weight:700;margin:0 0 2px;">No pins yet</p><p class="dim" style="margin:0;">Add family members below, then tap <strong>Share My Location</strong> or <strong>Check In</strong> on a person to put them on the map. Add Places to see home, work &amp; school here too.</p></div>' : "") +
+          "</div>";
+      } else {
+        mapHtml = '<div style="padding:16px;"><p class="outfit" style="font-weight:700;margin:0 0 8px;">Map list</p>' +
+          (pts.length === 0 ? '<p class="dim" style="font-size:14px;margin:0;">No locations yet — share a location or add a place to see it here.</p>' : pts.map(function (p) { return '<p style="font-size:14px;padding:4px 0;margin:0;">📍 ' + esc(p.label) + " — " + p.lat.toFixed(5) + ", " + p.lng.toFixed(5) + "</p>"; }).join("")) +
+          '<p class="dim" style="font-size:12px;margin:8px 0 0;">The drawn map couldn\'t load on this device, so the list above shows the same spots. Expand and rotation need the drawn map.</p></div>';
+      }
+      var safetyLeft = safetyTimer ? fmtCountdown(safetyTimer.endsAt - Date.now()) : "";
+      var peopleHtml;
+      if (state.members.length === 0) {
+        peopleHtml = '<div class="card" style="padding:20px;text-align:center;"><p style="font-size:36px;margin:0 0 8px;">👨‍👩‍👧</p><p class="outfit" style="font-weight:700;font-size:18px;margin:0;">Start your family circle</p><p class="dim" style="font-size:14px;margin:4px 0 16px;">Add yourself first, then family members. Every person, place, alert and setting can be changed or deleted — nothing is locked.</p><button class="btn-accent" style="padding:12px 24px;" onclick="go(\'people\')">+ Add your first person</button></div>';
+      } else {
+        peopleHtml = '<div style="display:flex;flex-direction:column;gap:12px;">' + state.members.map(function (mm) {
+          var dist = null;
+          if (m && !mm.isMe && m.lastLat != null && m.lastLng != null && mm.lastLat != null && mm.lastLng != null) dist = haversineKm(m.lastLat, m.lastLng, mm.lastLat, mm.lastLng);
+          var sel = selectedMemberId === mm.id;
+          var detail = "";
+          if (sel) {
+            detail = '<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px;">' +
+              '<button class="btn-accent" style="padding:8px 16px;font-size:14px;" data-act="update-loc" data-id="' + mm.id + '">Update location</button>' +
+              '<button class="btn-ghost" style="padding:8px 16px;font-size:14px;" data-act="checkin" data-id="' + mm.id + '">Check in</button>' +
+              (mm.lastLat != null && mm.lastLng != null ? '<a class="btn-ghost" style="padding:8px 16px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;" target="_blank" rel="noopener" href="' + directionsLink(mm.lastLat, mm.lastLng) + '">Directions ↗</a><a class="btn-ghost" style="padding:8px 16px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;" target="_blank" rel="noopener" href="' + mapsLink(mm.lastLat, mm.lastLng, mm.name) + '">Open in Maps ↗</a>' : "") +
+              (mm.phone ? '<a class="btn-ghost" style="padding:8px 16px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;" href="tel:' + esc(mm.phone) + '">📞 Call</a>' : "") +
+              '<button class="btn-danger" style="padding:8px 16px;font-size:14px;" data-act="sos" data-id="' + mm.id + '">🚨 SOS</button>' +
+              '<button class="btn-ghost" style="padding:8px 16px;font-size:14px;" onclick="go(\'history\')">History</button></div>';
+          }
+          return '<article class="card" style="padding:16px;' + (sel ? "border-color:" + esc(mm.color) + ";border-width:2px;" : "") + '">' +
+            '<button data-act="select-member" data-id="' + mm.id + '" aria-label="Select ' + esc(mm.name) + '" style="width:100%;background:none;border:none;display:flex;align-items:center;gap:12px;text-align:left;padding:0;color:var(--text);">' +
+            '<span style="width:48px;height:48px;border-radius:999px;background:' + esc(mm.color) + ';color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">' + esc(initials(mm.name)) + '</span>' +
+            '<span style="flex:1;min-width:0;"><span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><strong style="font-size:16px;">' + esc(mm.name) + "</strong>" +
+            (mm.isMe ? '<span style="font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--accent-soft);color:var(--accent-soft-text);">YOU</span>' : "") +
+            (!mm.sharingEnabled ? '<span style="font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--surface-2);color:var(--dim);">SHARING OFF</span>' : "") + "</span>" +
+            '<span class="dim" style="display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(mm.lastPlaceName ? "At " + mm.lastPlaceName : mm.lastAddress || (mm.lastLat ? mm.lastLat.toFixed(4) + ", " + (mm.lastLng || 0).toFixed(4) : "No location shared yet")) + " • " + timeAgo(mm.lastSeenAt) + (dist != null ? " • " + fmtDistance(dist) : "") + "</span></span>" +
+            '<span style="font-size:13px;font-weight:600;flex-shrink:0;">' + batteryIcon(mm.batteryLevel) + "</span></button>" + detail + "</article>";
+        }).join("") + '<button onclick="go(\'people\')" style="width:100%;border:2px dashed var(--accent);color:var(--accent);background:var(--surface);border-radius:24px;padding:16px;font-weight:700;">+ Add person</button></div>';
+      }
+      var recentHtml = "";
+      if (state.alerts.length) {
+        recentHtml = '<section style="margin-top:24px;"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;"><h2 class="outfit" style="font-size:18px;font-weight:700;margin:0;">Recent alerts</h2><button onclick="go(\'alerts\')" style="background:none;border:none;color:var(--accent);font-weight:700;font-size:14px;padding:8px;">See all →</button></div><div style="display:flex;flex-direction:column;gap:8px;">' +
+          state.alerts.slice(0, 3).map(function (a) { return '<div class="card" style="border-radius:16px;padding:12px 16px;font-size:14px;display:flex;gap:8px;"><span>' + alertEmoji(a.type) + '</span><span style="flex:1;">' + esc(a.message) + '</span><span class="dim">' + timeAgo(a.createdAt) + "</span></div>"; }).join("") + "</div></section>";
+      }
+      return '<section class="card" style="overflow:hidden;' + (mapExpanded ? "position:fixed;inset:0;z-index:40;overflow-y:auto;border-radius:0;padding-top:env(safe-area-inset-top);" : "") + '" aria-label="Family map">' +
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 12px 0;">' +
+          '<h2 class="outfit" style="font-weight:700;font-size:15px;margin:0 auto 0 0;">🗺️ Map' + (mapExpanded ? " — expanded" : "") + "</h2>" +
+          '<button id="map-rotate-btn" class="chip" style="' + (mapRotateMode !== "off" ? "background:var(--accent);color:var(--on-accent);border-color:var(--accent);" : "") + '" aria-label="Map rotation: ' + mapRotateMode + '. Tap to change rotation mode">' + rotateLabel + "</button>" +
+          (mapRotateMode !== "off" ? '<button id="map-north-btn" class="chip">⬆ North</button>' : "") +
+          '<button id="map-expand-btn" class="btn-accent" style="padding:8px 16px;font-size:13px;" aria-expanded="' + mapExpanded + '">' + (mapExpanded ? "✕ Close map" : "⛶ Expand map") + "</button>" +
+        "</div>" +
+        '<p class="dim" style="padding:6px 12px 8px;font-size:12px;margin:0;">Expand makes the map fill the whole screen. <strong>Rotate: compass</strong> turns the map so the way your phone points is up; <strong>Rotate: screen</strong> turns it when you turn your phone — and if your phone\'s auto-rotate setting is locked, the map stays put, following your device setting. Your rotation choice is saved on this device.</p>' +
+        mapHtml +
+        '<div style="padding:12px;display:flex;flex-wrap:wrap;gap:8px;">' +
+          (m ? '<button class="btn-accent" style="flex:1;min-width:150px;padding:12px 16px;" data-act="share-loc" data-id="' + m.id + '">📍 Share My Location</button>' : "") +
+          (m ? '<button style="flex:1;min-width:130px;padding:12px 16px;border-radius:999px;border:2px solid var(--accent);color:var(--accent);background:var(--surface);font-weight:700;" data-act="checkin-main" data-id="' + m.id + '">✅ Check In</button>' : "") +
+          (m ? '<button style="background:#DC2626;color:#fff;border:none;border-radius:999px;font-weight:800;padding:12px 20px;" data-act="sos" data-id="' + m.id + '">🚨 SOS</button>' : "") +
+        "</div>" +
+        '<p class="dim" style="padding:0 12px 12px;font-size:12px;margin:0;">How tracking works here: locations come from check-ins and Share My Location taps on each person\'s own device — no hidden background tracking. Anyone can turn sharing off anytime in People. On this web version, everything stays on this device.</p>' +
+      "</section>" +
+      '<section class="card" style="margin-top:24px;padding:16px;">' +
+        '<h2 class="outfit" style="font-size:18px;font-weight:700;margin:0 0 4px;">🛡️ Safety — works without tapping SOS</h2>' +
+        '<p class="dim" style="font-size:14px;margin:0 0 12px;">Two automatic protections, so help can be called even when someone can\'t reach or work their phone:</p>' +
+        '<div style="display:flex;flex-direction:column;gap:12px;">' +
+          '<div style="background:var(--surface-2);border-radius:16px;padding:12px;"><p style="font-weight:700;font-size:15px;margin:0;">💥 Crash detection — ' + (state.settings.crashDetection ? '<span style="color:var(--accent);">ON for this device</span>' : "off") + '</p><p class="dim" style="font-size:13px;margin:2px 0 0;">While this app is open, the phone\'s motion sensor watches for a hard impact. It asks "Are you OK?" — if nobody answers within ' + state.settings.crashCountdownSeconds + ' seconds, a crash alert with your location goes to the whole circle by itself. Turn it on or off in Settings → Safety.</p></div>' +
+          '<div style="background:var(--surface-2);border-radius:16px;padding:12px;"><p style="font-weight:700;font-size:15px;margin:0;">⏱️ Safety check-in timer</p><p class="dim" style="font-size:13px;margin:2px 0 8px;">Driving somewhere risky, walking at night, working alone? Start a check-in before you go. If you don\'t tap "I\'m OK" within ' + state.settings.safetyCheckMinutes + ' minutes, the circle is alerted automatically — no SOS tap needed.</p>' +
+          (m && !safetyTimer ? '<button class="btn-accent" style="padding:10px 16px;font-size:14px;" data-act="start-safety" data-id="' + m.id + '">Start ' + state.settings.safetyCheckMinutes + "-min check-in for " + esc(m.name) + "</button>" : "") +
+          (safetyTimer ? '<p style="font-size:14px;font-weight:700;color:var(--danger);margin:0;">Running now — ' + safetyLeft + ' left. Use the red banner at the top to answer.</p>' : "") + "</div>" +
+          '<p class="dim" style="font-size:12px;margin:0;">Honest limit: a web app can only watch over you while it\'s open on the phone. If the app is fully closed, the sensor and timer can\'t run — true closed-phone crash detection needs the installed Android app. Keep the app open on trips for these to protect you.</p>' +
+        "</div></section>" +
+      '<section class="card" style="margin-top:24px;padding:16px;display:flex;align-items:center;gap:12px;"><span style="font-size:30px;">📖</span><div style="flex:1;min-width:0;"><h2 class="outfit" style="font-weight:700;margin:0;">New here? Follow the step-by-step guide</h2><p class="dim" style="font-size:13px;margin:2px 0 0;">Picture steps you can tick off, plus the real recorded demo video — including the crash countdown test — for both this web app and the Android app.</p></div><button class="btn-accent" style="padding:10px 16px;font-size:14px;flex-shrink:0;" onclick="go(\'guide\')">Open guide</button></section>' +
+      '<section class="card" style="margin-top:24px;padding:16px;display:flex;align-items:center;gap:12px;"><span style="font-size:30px;">🔗</span><div style="flex:1;min-width:0;"><h2 class="outfit" style="font-weight:700;margin:0;">Share Family Tracker with family</h2><p class="dim" style="font-size:13px;margin:2px 0 0;">One message with both permanent links — the Android app download and this web version for iPhone &amp; iPad. The links never expire.</p></div><button class="btn-accent" style="padding:10px 16px;font-size:14px;flex-shrink:0;" onclick="shareApp()">Share this app</button></section>' +
+      '<h2 class="outfit" style="margin:24px 0 12px;font-size:18px;font-weight:700;">Your circle</h2>' + peopleHtml + recentHtml;
+    }
+
+    // ---------- People ----------
+    var editingMemberId = null, manualForId = null;
+    function PeopleView() {
+      var list = state.members.map(function (mm) {
+        var manual = "";
+        if (manualForId === mm.id) {
+          manual = '<form id="manual-form" data-id="' + mm.id + '" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">' +
+            '<p style="font-size:14px;font-weight:700;margin:0;">Set ' + esc(mm.name) + '\'s location manually</p>' +
+            '<p class="dim" style="font-size:13px;margin:0;">Tip: long-press a spot in Google Maps to get its coordinates, or use a Place\'s coordinates.</p>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"><label><span class="field-label">Latitude</span><input class="input" name="lat" value="' + (mm.lastLat != null ? mm.lastLat : "") + '" placeholder="50.676"></label><label><span class="field-label">Longitude</span><input class="input" name="lng" value="' + (mm.lastLng != null ? mm.lastLng : "") + '" placeholder="-120.34"></label></div>' +
+            '<label><span class="field-label">Address / label</span><input class="input" name="address" value="' + esc(mm.lastAddress || "") + '" placeholder="Home, Kamloops"></label>' +
+            '<label><span class="field-label">Battery %</span><input class="input" name="battery" type="number" value="' + (mm.batteryLevel != null ? mm.batteryLevel : "") + '"></label>' +
+            '<p class="form-err" style="display:none;font-size:14px;font-weight:600;color:var(--danger);margin:0;"></p>' +
+            '<div style="display:flex;gap:8px;"><button class="btn-accent" style="flex:1;padding:10px;">Save location</button><button type="button" class="btn-ghost" style="padding:10px 16px;" data-act="manual-cancel">Cancel</button></div></form>';
+        }
+        return '<div class="card" style="padding:16px;"><div style="display:flex;align-items:center;gap:12px;">' +
+          '<span style="width:44px;height:44px;border-radius:999px;background:' + esc(mm.color) + ';color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">' + esc(initials(mm.name)) + "</span>" +
+          '<div style="flex:1;min-width:0;"><p style="font-weight:700;margin:0;">' + esc(mm.name) + (mm.isMe ? ' <span style="font-size:11px;border-radius:999px;padding:2px 8px;background:var(--accent-soft);color:var(--accent-soft-text);">YOU</span>' : "") + '</p>' +
+          '<p class="dim" style="font-size:13px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(mm.relation || "Family") + (mm.phone ? " • " + esc(mm.phone) : "") + " • " + (mm.sharingEnabled ? "Sharing on" : "Sharing paused") + " • " + batteryIcon(mm.batteryLevel) + "</p>" +
+          '<p class="dim" style="font-size:13px;margin:0;">' + (mm.lastPlaceName ? "At " + esc(mm.lastPlaceName) + " • " : "") + timeAgo(mm.lastSeenAt) + "</p></div></div>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">' +
+            '<button class="btn-accent" style="padding:8px 12px;font-size:14px;" data-act="update-loc" data-id="' + mm.id + '">📍 Update location</button>' +
+            '<button class="btn-ghost" style="padding:8px 12px;font-size:14px;" data-act="manual-open" data-id="' + mm.id + '">✏️ Set manually</button>' +
+            '<button class="btn-ghost" style="padding:8px 12px;font-size:14px;" data-act="edit-member" data-id="' + mm.id + '">Edit</button>' +
+            '<button class="btn-ghost" style="padding:8px 12px;font-size:14px;" data-act="toggle-sharing" data-id="' + mm.id + '">' + (mm.sharingEnabled ? "Pause sharing" : "Resume sharing") + "</button>" +
+            '<button class="btn-danger" style="padding:8px 12px;font-size:14px;" data-act="delete-member" data-id="' + mm.id + '">Remove</button>' +
+          "</div>" + manual + "</div>";
+      }).join("");
+      var editForm = "";
+      var em = state.members.find(function (x) { return x.id === editingMemberId; });
+      if (em) {
+        editForm = '<div class="card" style="padding:16px;margin-bottom:24px;border-color:var(--accent);border-width:2px;"><h3 class="outfit" style="font-weight:700;margin:0 0 12px;">Edit ' + esc(em.name) + '</h3>' +
+          '<form id="edit-member-form" data-id="' + em.id + '" style="display:flex;flex-direction:column;gap:12px;">' +
+          '<label><span class="field-label">Name</span><input class="input" name="name" value="' + esc(em.name) + '"></label>' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"><label><span class="field-label">Relation</span><input class="input" name="relation" value="' + esc(em.relation) + '"></label><label><span class="field-label">Phone</span><input class="input" name="phone" value="' + esc(em.phone) + '"></label></div>' +
+          '<label><span class="field-label">Battery % (optional)</span><input class="input" name="battery" type="number" value="' + (em.batteryLevel != null ? em.batteryLevel : "") + '" placeholder="e.g. 82"></label>' +
+          '<div><span class="field-label">Pin colour</span><div style="display:flex;gap:8px;flex-wrap:wrap;" id="edit-colors">' + COLORS.map(function (c) { return '<button type="button" class="swatch" data-color="' + c + '" aria-label="Colour ' + c + '" style="background:' + c + ';border-color:' + (em.color === c ? "var(--text)" : "transparent") + ';"></button>'; }).join("") + '</div><input type="hidden" name="color" value="' + esc(em.color) + '"></div>' +
+          '<label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:4px 0;"><input type="checkbox" name="isMe" ' + (em.isMe ? "checked" : "") + ' style="width:20px;height:20px;"> This is me</label>' +
+          '<label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:4px 0;"><input type="checkbox" name="sharing" ' + (em.sharingEnabled ? "checked" : "") + ' style="width:20px;height:20px;"> Location sharing on</label>' +
+          '<div style="display:flex;gap:8px;"><button class="btn-accent" style="flex:1;padding:12px;">Save changes</button><button type="button" class="btn-ghost" style="padding:12px 20px;" data-act="edit-cancel">Cancel</button></div></form></div>';
+      }
+      return '<div><h2 class="outfit" style="font-size:20px;font-weight:800;margin:4px 0;">People in your circle</h2>' +
+        '<p class="dim" style="font-size:14px;margin:0 0 16px;">Like Life360 Circles &amp; Google Family — everyone here can be edited, paused, or removed anytime. No invite codes, no premium. On this web version, your circle is kept on this device only.</p>' +
+        '<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px;">' + (state.members.length ? list : EmptyHtml("👥", "No one yet", "Add yourself and your family below.")) + "</div>" +
+        editForm +
+        '<form id="add-member-form" class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px;"><h3 class="outfit" style="font-weight:700;margin:0;">Add a person</h3>' +
+        '<label><span class="field-label">Name *</span><input class="input" name="name" placeholder="e.g. Sam Sample" aria-label="New person name"></label>' +
+        '<p class="form-err" style="display:none;font-size:14px;font-weight:600;color:var(--danger);margin:0;"></p>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"><label><span class="field-label">Relation</span><input class="input" name="relation" placeholder="Partner, Son…"></label><label><span class="field-label">Phone</span><input class="input" name="phone" placeholder="250-555-0100"></label></div>' +
+        '<div><span class="field-label">Pin colour</span><div style="display:flex;gap:8px;flex-wrap:wrap;" id="add-colors">' + COLORS.map(function (c, i) { return '<button type="button" class="swatch" data-color="' + c + '" aria-label="Colour ' + c + '" style="background:' + c + ';border-color:' + (i === 0 ? "var(--text)" : "transparent") + ';"></button>'; }).join("") + '</div><input type="hidden" name="color" value="' + COLORS[0] + '"></div>' +
+        '<label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:4px 0;"><input type="checkbox" name="isMe" style="width:20px;height:20px;"> This is me (this device)</label>' +
+        '<button class="btn-accent" style="width:100%;padding:12px;">Add to circle</button></form></div>';
+    }
+    function EmptyHtml(emoji, title, body) {
+      return '<div class="card" style="padding:24px;text-align:center;"><p style="font-size:36px;margin:0 0 8px;">' + emoji + '</p><p class="outfit" style="font-weight:700;font-size:18px;margin:0;">' + title + '</p><p class="dim" style="font-size:14px;margin:4px 0 0;">' + body + "</p></div>";
+    }
+
+    // ---------- Places ----------
+    var editingPlaceId = null;
+    function PlacesView() {
+      var list = state.places.map(function (p) {
+        var here = state.members.filter(function (mm) { return mm.lastPlaceName === p.name; }).length;
+        return '<div class="card" style="padding:16px;"><div style="display:flex;align-items:flex-start;gap:12px;"><span style="font-size:30px;">' + esc(p.icon) + '</span><div style="flex:1;"><p style="font-weight:700;margin:0;">' + esc(p.name) + '</p><p class="dim" style="font-size:13px;margin:0;">' + esc(p.address || (p.lat.toFixed(5) + ", " + p.lng.toFixed(5))) + " • Radius " + p.radiusMeters + 'm</p><p class="dim" style="font-size:13px;margin:0;">Alerts: ' + (p.notifyArrive ? "arrive ✓" : "arrive off") + " • " + (p.notifyLeave ? "leave ✓" : "leave off") + " • " + here + ' here now</p></div></div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;"><a class="btn-ghost" style="padding:8px 12px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;" target="_blank" rel="noopener" href="' + mapsLink(p.lat, p.lng, p.name) + '">Open in Maps ↗</a><a class="btn-ghost" style="padding:8px 12px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;" target="_blank" rel="noopener" href="' + directionsLink(p.lat, p.lng) + '">Directions ↗</a><button class="btn-ghost" style="padding:8px 12px;font-size:14px;" data-act="edit-place" data-id="' + p.id + '">Edit</button><button class="btn-danger" style="padding:8px 12px;font-size:14px;" data-act="delete-place" data-id="' + p.id + '">Delete</button></div></div>';
+      }).join("");
+      var editForm = "";
+      var ep = state.places.find(function (x) { return x.id === editingPlaceId; });
+      if (ep) {
+        editForm = '<div class="card" style="padding:16px;margin-bottom:24px;border-color:var(--accent);border-width:2px;"><h3 class="outfit" style="font-weight:700;margin:0 0 12px;">Edit ' + esc(ep.name) + '</h3>' + placeFormHtml("edit-place-form", ep) + "</div>";
+      }
+      return '<div><h2 class="outfit" style="font-size:20px;font-weight:800;margin:4px 0;">Places</h2>' +
+        '<p class="dim" style="font-size:14px;margin:0 0 16px;">Saved places with a radius — like Life360 Places. When someone\'s shared location lands inside the circle, you get an arrival alert; when they leave it, a departure alert. Alerts fire when a location is shared or checked in on a device with this web version open.</p>' +
+        '<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px;">' + (state.places.length ? list : EmptyHtml("🏠", "No places yet", "Add Home first — use your current location or paste coordinates from a maps app.")) + "</div>" +
+        editForm +
+        '<div class="card" style="padding:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 12px;">Add a place</h3>' + placeFormHtml("add-place-form", null) + "</div></div>";
+    }
+    function placeFormHtml(formId, p) {
+      var icon = p ? p.icon : "🏠";
+      return '<form id="' + formId + '" ' + (p ? 'data-id="' + p.id + '"' : "") + ' style="display:flex;flex-direction:column;gap:12px;">' +
+        '<div><span class="field-label">Icon</span><div style="display:flex;gap:8px;flex-wrap:wrap;" class="icon-picker">' + PLACE_ICONS.map(function (ic) { return '<button type="button" data-icon="' + ic + '" aria-label="Place icon ' + ic + '" style="width:40px;height:40px;border-radius:12px;border:1px solid ' + (icon === ic ? "var(--accent)" : "var(--border)") + ';border-width:' + (icon === ic ? 2 : 1) + 'px;background:var(--surface);font-size:20px;">' + ic + "</button>"; }).join("") + '</div><input type="hidden" name="icon" value="' + esc(icon) + '"></div>' +
+        '<label><span class="field-label">Name *</span><input class="input" name="name" value="' + esc(p ? p.name : "") + '" placeholder="Home, Work, School…"></label>' +
+        '<label><span class="field-label">Address</span><input class="input" name="address" value="' + esc(p ? p.address : "") + '" placeholder="Street address (optional label)"></label>' +
+        (p ? "" : '<div style="display:flex;flex-wrap:wrap;gap:8px;"><button type="button" class="btn-accent" style="padding:8px 16px;font-size:14px;" id="place-use-mine">📍 Use my location</button>' + state.members.filter(function (mm) { return mm.lastLat != null; }).map(function (mm) { return '<button type="button" class="btn-ghost" style="padding:8px 12px;font-size:14px;" data-act="place-use-member" data-id="' + mm.id + '">Use ' + esc(mm.name) + "'s location</button>"; }).join("") + "</div>") +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"><label><span class="field-label">Latitude *</span><input class="input" name="lat" value="' + (p ? p.lat : "") + '" placeholder="50.676"></label><label><span class="field-label">Longitude *</span><input class="input" name="lng" value="' + (p ? p.lng : "") + '" placeholder="-120.34"></label></div>' +
+        '<label><span class="field-label">Alert radius: <span class="radius-out">' + (p ? p.radiusMeters : 150) + '</span>m</span><input type="range" name="radius" min="25" max="5000" step="25" value="' + (p ? p.radiusMeters : 150) + '" style="width:100%;" aria-label="Place radius metres"></label>' +
+        (p ? '<label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;"><input type="checkbox" name="arr" ' + (p.notifyArrive ? "checked" : "") + ' style="width:20px;height:20px;"> Alert on arrival</label><label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;"><input type="checkbox" name="leave" ' + (p.notifyLeave ? "checked" : "") + ' style="width:20px;height:20px;"> Alert on departure</label>' : "") +
+        '<p class="form-err" style="display:none;font-size:14px;font-weight:600;color:var(--danger);margin:0;"></p>' +
+        '<div style="display:flex;gap:8px;"><button class="btn-accent" style="flex:1;padding:12px;">' + (p ? "Save" : "Save place") + "</button>" + (p ? '<button type="button" class="btn-ghost" style="padding:12px 20px;" data-act="edit-place-cancel">Cancel</button>' : "") + "</div></form>";
+    }
+
+    // ---------- History ----------
+    var historyFilter = "all";
+    function HistoryView() {
+      var pings = state.pings.filter(function (p) { return historyFilter === "all" || p.memberId === Number(historyFilter); });
+      function nameFor(id) { var mm = state.members.find(function (x) { return x.id === id; }); return mm ? mm.name : "Former member"; }
+      function colorFor(id) { var mm = state.members.find(function (x) { return x.id === id; }); return mm ? mm.color : "#666"; }
+      var rows = pings.map(function (p) {
+        return '<div class="card" style="border-radius:16px;padding:12px;display:flex;gap:12px;"><span style="width:36px;height:36px;border-radius:999px;background:' + esc(colorFor(p.memberId)) + ';color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">' + esc(initials(nameFor(p.memberId))) + '</span><div style="flex:1;min-width:0;"><p style="font-weight:600;font-size:14px;margin:0;">' + esc(nameFor(p.memberId)) + (p.placeName ? " • at " + esc(p.placeName) : "") + ' <span class="dim" style="font-weight:400;">(' + esc(p.kind) + ')</span></p><p class="dim" style="font-size:13px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(p.address || (p.lat.toFixed(5) + ", " + p.lng.toFixed(5))) + (p.note ? " • " + esc(p.note) : "") + (p.batteryLevel != null ? " • 🔋 " + p.batteryLevel + "%" : "") + '</p><p class="dim" style="font-size:12px;margin:0;">' + fmtTime(p.createdAt) + '</p></div><a target="_blank" rel="noopener" href="' + mapsLink(p.lat, p.lng, nameFor(p.memberId)) + '" style="font-weight:700;font-size:14px;padding:4px;">Map ↗</a></div>';
+      }).join("");
+      return '<div><h2 class="outfit" style="font-size:20px;font-weight:800;margin:4px 0;">Location history</h2>' +
+        '<p class="dim" style="font-size:14px;margin:0 0 16px;">Every check-in and location update, newest first — like Life360 History &amp; Google Timeline. You control it: clear one person or everything, anytime.</p>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;"><button class="chip" data-act="hist-filter" data-id="all" style="' + (historyFilter === "all" ? "border-color:var(--accent);border-width:2px;" : "") + '">Everyone</button>' +
+        state.members.map(function (mm) { return '<button class="chip" data-act="hist-filter" data-id="' + mm.id + '" style="' + (String(historyFilter) === String(mm.id) ? "border-color:" + esc(mm.color) + ";border-width:2px;" : "") + '">' + esc(mm.name) + "</button>"; }).join("") + "</div>" +
+        (pings.length ? '<div style="display:flex;flex-direction:column;gap:8px;">' + rows + "</div>" : EmptyHtml("🗺️", "No history yet", "Locations will appear here after the first share or check-in.")) +
+        (state.pings.length ? '<button class="btn-danger" style="width:100%;padding:12px;margin-top:16px;" data-act="clear-history">Clear ' + (historyFilter === "all" ? "all" : "this person's") + " history</button>" : "") + "</div>";
+    }
+
+    // ---------- Alerts ----------
+    function AlertsView() {
+      var unread = unreadCount();
+      return '<div><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;"><h2 class="outfit" style="font-size:20px;font-weight:800;margin:0;">Alerts</h2>' +
+        (unread ? '<button class="btn-accent" style="padding:8px 16px;font-size:14px;" data-act="mark-read">Mark all read (' + unread + ")</button>" : "") + "</div>" +
+        '<p class="dim" style="font-size:14px;margin:0 0 16px;">Arrival &amp; departure alerts are created automatically when someone enters or leaves a saved Place. SOS, crash, missed check-in and low-battery alerts appear here too — and pop up as device notifications when those are on (Settings → Notifications).</p>' +
+        (state.alerts.length === 0 ? EmptyHtml("🔔", "No alerts yet", "Share a location near a saved Place, check in, or send a test SOS and it will show up here.") :
+          '<div style="display:flex;flex-direction:column;gap:8px;">' + state.alerts.map(function (a) {
+            return '<div class="card" style="border-radius:16px;padding:16px;display:flex;gap:12px;opacity:' + (a.isRead ? ".75" : "1") + ';"><span style="font-size:24px;">' + alertEmoji(a.type) + '</span><div style="flex:1;"><p style="font-weight:600;font-size:15px;margin:0;">' + esc(a.message) + '</p><p class="dim" style="font-size:13px;margin:0;">' + fmtTime(a.createdAt) + " • " + timeAgo(a.createdAt) + (a.isRead ? "" : " • Unread") + '</p></div><button aria-label="Delete alert" data-act="delete-alert" data-id="' + a.id + '" style="background:none;border:none;font-weight:800;color:var(--danger);padding:4px 8px;">✕</button></div>';
+          }).join("") + "</div>") + "</div>";
+    }
+
+    // ---------- Chat ----------
+    var chatAsId = null;
+    function ChatView() {
+      var m = me();
+      if (chatAsId == null && m) chatAsId = m.id;
+      var sender = state.members.find(function (x) { return x.id === chatAsId; }) || m;
+      var msgs = state.messages.map(function (msg) {
+        var style = msg.kind === "sos" ? "background:var(--danger-soft);border-color:var(--danger-border);" : msg.kind === "safety" ? "background:var(--accent-soft);" : "";
+        return '<div class="card" style="border-radius:16px;padding:12px;display:flex;gap:8px;' + style + '"><div style="flex:1;"><p style="font-size:13px;font-weight:700;margin:0;">' + esc(msg.memberName) + ' <span class="dim" style="font-weight:400;">• ' + fmtTime(msg.createdAt) + '</span></p><p style="font-size:15px;margin:0;">' + esc(msg.text) + '</p></div><button aria-label="Delete message" data-act="delete-msg" data-id="' + msg.id + '" style="background:none;border:none;font-weight:800;color:var(--danger);padding:4px 8px;">✕</button></div>';
+      }).join("");
+      return '<div><h2 class="outfit" style="font-size:20px;font-weight:800;margin:4px 0;">Circle chat</h2>' +
+        '<p class="dim" style="font-size:14px;margin:0 0 16px;">Quick messages for the whole circle — no separate app needed. On this web version, chat is kept on this device.</p>' +
+        (state.members.length ? '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">' + state.members.map(function (mm) { return '<button class="chip" data-act="chat-as" data-id="' + mm.id + '" style="' + (sender && sender.id === mm.id ? "border-color:" + esc(mm.color) + ";border-width:2px;" : "") + '">Send as ' + esc(mm.name) + "</button>"; }).join("") + "</div>" : "") +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">' + QUICK_MSGS.map(function (q) { return '<button data-act="chat-quick" data-text="' + esc(q) + '" style="border-radius:999px;border:1px solid var(--border);background:var(--accent-soft);color:var(--text);font-weight:600;font-size:14px;padding:8px 12px;">' + esc(q) + "</button>"; }).join("") + "</div>" +
+        '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">' + (state.messages.length ? msgs : EmptyHtml("💬", "No messages yet", "Tap a quick message above or write your own below.")) + "</div>" +
+        '<form id="chat-form" style="display:flex;gap:8px;position:sticky;bottom:84px;"><input class="input" name="text" style="flex:1;border-radius:999px;padding:12px 16px;box-shadow:0 1px 4px rgba(0,0,0,.12);" placeholder="' + (sender ? "Message as " + esc(sender.name) + "…" : "Add a person first") + '" aria-label="Chat message"><button class="btn-accent" style="padding:12px 20px;" ' + (sender ? "" : "disabled") + ">Send</button></form></div>";
+    }
+
+    // ---------- Guide (sample people only: Sam, Jamie and Casey Sample) ----------
+    var GUIDE_KEY = "family-tracker-guide-progress-v1";
+    var GUIDE_VIDEO_SECS = [12, 13, 15, 14, 8, 10, 12, 10, 13, 15, 10, 15, 12, 9, 16, 16, 18, 11, 12, 11, 11, 16, 17, 13, 22];
+    var GUIDE_STEP_TEXT = [
+      { title: "The Map home page", body: "The app opens on the Map page: your circle at the top, the map in the middle, and your people below. This is home base — every other page is one tap away.", go: "map", goLabel: "Go to the Map" },
+      { title: "Every part has its own page", body: "Map, People, Places, Alerts, Chat, Draw and Design are buttons along the bottom. The Guide, History and Settings are at the top. Tap a button to go to that page." },
+      { title: "The Example 8 logo", body: "Example 8 is the standard logo: white outline letters on a dark strip. On the Design page, tap any logo to switch the one your app shows — the header changes right away. Each phone can pick its own.", go: "design", goLabel: "Open the Design page" },
+      { title: "Design styles", body: "In the Design Studio, tap a ready-made style — Classic, Midnight, Warm Amber, Forest, Sunset or Mono — and the whole app changes to match. It only changes the app on your own phone.", go: "design", goLabel: "Open the Design page" },
+      { title: "Accent colour", body: "Tap an accent swatch to recolour buttons and highlights, or open the custom picker and choose any colour at all.", go: "design", goLabel: "Open the Design page" },
+      { title: "Your photo as the backdrop", body: "Pick one of your own photos to sit behind the app. The strength slider keeps it faint enough that the words stay easy to read.", go: "design", goLabel: "Open the Design page" },
+      { title: "Text size, high contrast, and reset", body: "Text size goes up to Extra large, and high contrast makes words and outlines stronger. Reset design to defaults puts the standard look back — the app asks first.", go: "design", goLabel: "Open the Design page" },
+      { title: "Add a person", body: "On the People page, type a name, how they fit in the family, and a phone number, then tap Add to circle. The circle can grow any time.", go: "people", goLabel: "Go to People" },
+      { title: "Share your location and check in", body: "On the Map page, tap Share My Location to update your pin with the time. Tap Check In when you arrive somewhere — it lands in the history and the alerts, so everyone can see you are fine.", go: "map", goLabel: "Go to the Map" },
+      { title: "Add a Place", body: "On the Places page, name the place, use someone's location or type coordinates, and set the circle size with the slider. With arrival alerts on, the app tells the circle by itself when someone arrives or leaves.", go: "places", goLabel: "Go to Places" },
+      { title: "Expand the map", body: "The Expand button makes the map fill the whole screen. If the drawn map can't load, the app shows the same spots in its Map list instead.", go: "map", goLabel: "Go to the Map" },
+      { title: "Rotate the map", body: "The Rotate button has three settings: off, with north up; compass, where the map turns so the way your phone points is up; and screen, where it turns with your phone's own rotation setting. Your choice is saved on your device.", go: "map", goLabel: "Go to the Map" },
+      { title: "Chat", body: "Chat is the circle's own message page. Type a message and tap Send, or tap a quick message like I'm safe. SOS and safety messages appear here too.", go: "chat", goLabel: "Go to Chat" },
+      { title: "History", body: "History lists every location ping — shares, check-ins and manual updates — newest first, with the time, the place and the battery.", go: "history", goLabel: "Go to History" },
+      { title: "Alerts and low battery", body: "When a shared location reports a battery under the circle's low-battery line, an alert is created by itself. The Alerts page holds arrivals, departures, check-ins and battery alerts. Mark all read clears the badge.", go: "alerts", goLabel: "Go to Alerts" },
+      { title: "The safety check-in timer", body: "On the Map page's Safety panel, start a check-in before a risky trip, and tap I'm OK when you arrive. If the timer runs out with no answer, the circle is alerted by itself. On the web, this runs while the app is open.", go: "map", goLabel: "Go to the Map → Safety panel" },
+      { title: "Crash detection test", body: "The Guide's test button starts the crash countdown safely. Tap I'm OK to cancel it — no alert is sent. Let it run out, and a crash alert with your location goes to the circle by itself. It is a backup, never a replacement for 911.", crash: true, goLabel: "Test the crash countdown now" },
+      { title: "The Draw pad", body: "The Draw page has a pen, a marker, a highlighter and a real eraser, in any colour and thickness. Your drawing saves itself on the device as you draw.", go: "draw", goLabel: "Open the Draw page" },
+      { title: "Expand, backdrop, and save your drawing", body: "Expand makes the pad fill the screen — the drawing does not move or change. Use as backdrop puts the drawing behind the whole app, and Save picture keeps a copy in your photos.", go: "draw", goLabel: "Open the Draw page" },
+      { title: "The Guide", body: "The Guide page walks through everything with pictures and tick boxes, and the demo videos live there too. It is the first place to look if you get stuck." },
+      { title: "Android: install the app", body: "Open the APK file and tap Install. If you already have an older version, install right over the top — never uninstall first, or you lose your settings." },
+      { title: "Android: permissions", body: "The Android app asks for fifteen permissions, and the app's Read Me explains each one: location for the map and the SOS, sensors for crash detection, texts for the SOS. Auto-call stays off unless you turn it on yourself." },
+      { title: "Android: Design page and logos", body: "The Android app has the same Design page, and a logo picker with seven logos. Changing the logo changes your home-screen icon — some phones show the new icon after the next unlock. That wait is the phone's launcher, not the app." },
+      { title: "Android: the Draw page", body: "The Android app has the same Draw page: brushes, colours, expand full-screen, save a picture, or use your drawing as the backdrop. No new permissions were needed for it." },
+      { title: "Android: safety with the app closed", body: "On Android, the safety service keeps running when the app is closed. A crash, a fall, a shake, or the screen-button pattern starts a countdown. If nobody answers, an SOS text with your location goes to your emergency contacts. It is not a replacement for 911, and it has not been tested on a real phone yet." }
+    ];
+    var GUIDE_STEPS = GUIDE_STEP_TEXT.map(function (t, i) {
+      var nn = String(i + 1).padStart(2, "0");
+      return { n: i + 1, id: "step-" + nn, section: i < 20 ? "web" : "apk", title: t.title, body: t.body, picture: "assets/guide/step-" + nn + ".png", video: "assets/guide/step-" + nn + "-short.mp4", videoSecs: GUIDE_VIDEO_SECS[i], go: t.go, goLabel: t.goLabel, crash: t.crash };
+    });
+    function loadGuideDone() {
+      try {
+        var raw = localStorage.getItem(GUIDE_KEY);
+        var arr = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(arr)) return [];
+        var valid = {}; GUIDE_STEPS.forEach(function (s) { valid[s.id] = true; });
+        return arr.filter(function (x) { return typeof x === "string" && valid[x]; });
+      } catch (e) { return []; }
+    }
+    var guideDone = loadGuideDone();
+    function GuideView() {
+      var pct = Math.round(guideDone.length / GUIDE_STEPS.length * 100);
+      function renderStep(s) {
+        var isDone = guideDone.indexOf(s.id) >= 0;
+        return '<article class="card" style="padding:16px;opacity:' + (isDone ? ".82" : "1") + '">' +
+          (s.section === "apk" ? '<p style="display:inline-block;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;margin:0 0 12px;background:var(--accent-soft);color:var(--accent-soft-text);">📱 Android app step</p>' : "") +
+          '<div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">' +
+            '<figure style="margin:0;min-width:0;"><img src="' + s.picture + '" alt="Step ' + s.n + " picture: " + esc(s.title) + '" loading="lazy" style="width:100%;border-radius:16px;border:1px solid var(--border);background:var(--surface-2);display:block;"><figcaption class="dim" style="font-size:12px;font-weight:700;margin-top:6px;">Picture — Step ' + s.n + (s.section === "apk" ? " (Android step card)" : "") + "</figcaption></figure>" +
+            '<figure style="margin:0;min-width:0;"><video class="guide-vid" src="' + s.video + '" poster="' + s.picture + '" controls playsinline preload="none" aria-label="Step ' + s.n + " short video: " + esc(s.title) + ", about " + s.videoSecs + ' seconds"></video><figcaption class="dim" style="font-size:12px;font-weight:700;margin-top:6px;">▶ Short video — Step ' + s.n + " (about " + s.videoSecs + " sec)</figcaption></figure>" +
+          "</div>" +
+          '<h4 class="outfit" style="font-weight:700;font-size:17px;margin:12px 0 0;line-height:1.35;">Step ' + s.n + ": " + esc(s.title) + "</h4>" +
+          '<p style="font-size:15px;line-height:1.6;margin:6px 0 0;">' + esc(s.body) + "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;">' +
+            (s.go ? '<button class="btn-accent" style="padding:10px 16px;font-size:14px;" onclick="go(\'' + s.go + "')\">" + esc(s.goLabel) + " →</button>" : "") +
+            (s.crash ? '<button class="btn-danger" style="padding:10px 16px;font-size:14px;" data-act="test-crash">💥 ' + esc(s.goLabel) + "</button>" : "") +
+            '<label style="display:flex;align-items:center;gap:8px;margin-left:auto;border-radius:999px;border:1px solid ' + (isDone ? "var(--accent)" : "var(--border)") + ";background:" + (isDone ? "var(--accent-soft)" : "var(--surface)") + ';padding:8px 14px;cursor:pointer;"><input type="checkbox" data-act="guide-tick" data-id="' + s.id + '" ' + (isDone ? "checked" : "") + ' style="width:20px;height:20px;" aria-label="Mark done: Step ' + s.n + ": " + esc(s.title) + '"><span style="font-size:14px;font-weight:800;color:' + (isDone ? "var(--accent-soft-text)" : "var(--text)") + ';">' + (isDone ? "Done ✓" : "Tick when done") + "</span></label>" +
+          "</div></article>";
+      }
+      return '<div><h2 class="outfit" style="font-size:22px;font-weight:800;margin:4px 0;">📖 Step-by-step guide</h2>' +
+        '<p style="font-size:15px;margin:0 0 16px;" class="dim">Big, plain steps — 25 of them. Each step has a real picture from the finished app and its own short video that walks through just that step. Do them in order, tick each box as you finish — your ticks are saved on this device. Everything here is free and unlocked. The pictures and videos were recorded with sample people only — Sam, Jamie and Casey Sample, with 250-555 numbers.</p>' +
+        '<div class="card" style="padding:16px;margin-bottom:24px;"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><p style="font-weight:700;margin:0;">Your progress: ' + guideDone.length + " of " + GUIDE_STEPS.length + " steps (" + pct + '%)</p><button data-act="guide-reset" style="background:none;border:none;color:var(--accent);font-weight:700;font-size:14px;text-decoration:underline;">Start over</button></div>' +
+        '<div style="margin-top:10px;height:12px;border-radius:999px;overflow:hidden;background:var(--surface-2);" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Guide progress"><div style="height:100%;border-radius:999px;background:var(--accent);width:' + pct + '%;transition:width .3s;"></div></div>' +
+        (guideDone.length === GUIDE_STEPS.length ? '<p style="font-size:14px;font-weight:700;margin:8px 0 0;color:var(--accent);">🎉 All steps done — you know the whole app, web and Android.</p>' : "") + "</div>" +
+        '<section class="card" style="padding:16px;margin-bottom:24px;" aria-label="Recorded demo video">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><h3 class="outfit" style="font-weight:700;font-size:18px;margin:0;">🎬 Watch the demo</h3><span class="dim" style="font-size:12px;font-weight:700;">9 min 30 sec</span></div>' +
+          '<p class="dim" style="font-size:13px;margin:4px 0 12px;">The real recorded demo, narrated with captions, filmed from the finished app fully set up and running as intended — the whole system working end to end: the Map home page, the Design Studio and its logos, adding a person, sharing location and checking in, Places and arrival alerts, chat, history, low-battery alerts, the safety timer running out, the crash test, and the Draw pad. It uses sample people only. Two honest notes: the Android app part is shown as labelled step cards (there was no Android emulator to film it on), and in the recording studio the drawn map couldn\'t load, so map screens show the app\'s own Map list view — on your phone the drawn map appears. Watching the video sends nothing; the guide\'s test button (Step 17) runs the real web crash test. Every step below also has its own short video that walks through just that step.</p>' +
+          '<div style="margin:0 auto;width:100%;max-width:340px;border:4px solid var(--text);border-radius:28px;padding:10px;background:var(--surface-2);"><video src="assets/demo-video-v2-web.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:20px;display:block;aspect-ratio:720/1280;background:#000;" aria-label="Family Tracker recorded demo video, 9 minutes 30 seconds"></video><p class="outfit" style="font-weight:800;font-size:16px;margin:12px 4px 0;">Family Tracker — full walkthrough</p><p class="dim" style="font-size:14px;margin:0 4px 4px;">Tap play, or use the video controls to pause, rewind and go full-screen.</p></div>' +
+          '<a href="assets/demo-video-v2-web.mp4" download="FamilyTracker-Demo-v2.mp4" class="btn-ghost" style="display:block;text-align:center;padding:10px 16px;font-size:14px;margin-top:12px;text-decoration:none;">⬇ Save the video to this device (24 MB)</a>' +
+        "</section>" +
+        '<h3 class="outfit" style="font-size:18px;font-weight:800;margin:0 0 12px;">Part 1 — This web app (Steps 1–20)</h3>' +
+        '<div style="display:flex;flex-direction:column;gap:16px;margin-bottom:28px;">' + GUIDE_STEPS.filter(function (s) { return s.section === "web"; }).map(renderStep).join("") + "</div>" +
+        '<h3 class="outfit" style="font-size:18px;font-weight:800;margin:0 0 8px;">Part 2 — The Android app (Steps 21–25)</h3>' +
+        '<div style="background:var(--danger-soft);border:1px solid var(--danger-border);border-radius:16px;padding:14px;margin-bottom:16px;font-size:14px;line-height:1.6;"><strong>Please read first:</strong> the Android app is the part that can protect someone even when they can\'t open their phone — but it has <strong>not been tested on a real phone yet</strong>. Your install and test (Steps 21–25) are its first real-phone test. The web app above cannot do closed-phone detection; that\'s exactly what the Android app adds. The pictures for these steps are the Android app\'s labelled step cards, exactly as the Android guide presents them.</div>' +
+        '<div style="display:flex;flex-direction:column;gap:16px;margin-bottom:24px;">' + GUIDE_STEPS.filter(function (s) { return s.section === "apk"; }).map(renderStep).join("") + "</div>" +
+        '<section class="card" style="padding:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 8px;">Honest limits, in plain words</h3><ul class="dim" style="font-size:14px;line-height:1.6;margin:0;padding-left:4px;list-style:none;display:flex;flex-direction:column;gap:6px;">' +
+          '<li>• <strong style="color:var(--text);">Web app:</strong> crash sensor, safety timer and device notifications run while the app is open on the phone. A closed web page can\'t watch sensors or send anything.</li>' +
+          '<li>• <strong style="color:var(--text);">Demo video:</strong> the long video above is the real recording of the finished app, fully set up and working end to end (sample people only — no real SOS went to anyone). The Android app part is shown as labelled step cards because there was no Android emulator to film it on, and map screens in the recording show the Map list view because the drawn map couldn\'t load in the recording studio. The real web crash test you can run yourself is Step 17\'s button.</li>' +
+          '<li>• <strong style="color:var(--text);">Android app:</strong> built for true background detection and auto-SOS texts, and not yet tested on a real phone — sensor feel may need tuning after your test.</li>' +
+          '<li>• <strong style="color:var(--text);">Pictures:</strong> Steps 1–20 show real screenshots of the finished web app, taken with sample people only — no real locations or photos. Steps 21–25 are the Android steps: their pictures are the Android app\'s labelled step cards, exactly as the Android guide presents them.</li>' +
+        "</ul></section></div>";
+    }
+
+    // ---------- Settings ----------
+    function notifPermLabel() {
+      if (!("Notification" in window)) return "not supported by this browser";
+      var p = Notification.permission;
+      return p === "granted" ? "allowed ✓" : p === "denied" ? "blocked in browser settings" : "not turned on yet";
+    }
+    function SettingsView() {
+      var s = state.settings;
+      function themeBtn(mode, label) {
+        var active = s.themeMode === mode;
+        return '<button data-act="set-theme" data-id="' + mode + '" role="radio" aria-checked="' + active + '" style="flex:1;border-radius:999px;border:1px solid ' + (active ? "var(--accent)" : "var(--border)") + ";border-width:" + (active ? 2 : 1) + "px;background:var(--surface);color:" + (active ? "var(--accent)" : "var(--text)") + ';font-weight:700;padding:10px;font-size:14px;">' + label + "</button>";
+      }
+      function toggleRow(id, checked, title, sub) {
+        return '<label style="display:flex;align-items:flex-start;gap:8px;font-size:14px;font-weight:600;padding:2px 0;"><input type="checkbox" id="' + id + '" ' + (checked ? "checked" : "") + ' style="width:20px;height:20px;margin-top:2px;"><span>' + title + (sub ? '<span class="dim" style="display:block;font-weight:400;font-size:13px;">' + sub + "</span>" : "") + "</span></label>";
+      }
+      return '<div><h2 class="outfit" style="font-size:20px;font-weight:800;margin:4px 0;">Settings — all unlocked</h2>' +
+        '<p class="dim" style="font-size:14px;margin:0 0 16px;">No premium tier, no locked features. Everything Life360 &amp; Google charge for or hide is right here, editable. Every change saves on this device the moment you make it — settings never reset themselves.</p>' +
+        '<section class="card" style="padding:16px;margin-bottom:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 4px;">🎨 Appearance</h3><p class="dim" style="font-size:13px;margin:0 0 12px;">Light, dark, or follow your device. The whole app — including the words you type — switches with it, so text is always readable. The 🌗 button at the top changes this too.</p><div style="display:flex;gap:8px;" role="radiogroup" aria-label="Theme">' + themeBtn("system", "🌗 System") + themeBtn("light", "☀️ Light") + themeBtn("dark", "🌙 Dark") + "</div></section>" +
+        '<section class="card" style="padding:16px;margin-bottom:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 4px;">🎨 Design — make it yours on this device</h3><p class="dim" style="font-size:13px;margin:0 0 12px;">The Design page restyles the whole app: ready-made colour styles, your own accent colour, a different app logo, your own photo as the backdrop, bigger text and high contrast. Everything there is saved <strong>on this device only</strong> — your design never changes anyone else\'s phone, so everyone in the circle can have their own look.</p><button class="btn-accent" style="padding:10px 16px;font-size:14px;" onclick="go(\'design\')">Open the Design page 🎨</button></section>' +
+        '<section class="card" style="padding:16px;margin-bottom:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 4px;">🔗 Share this app</h3><p class="dim" style="font-size:13px;margin:0 0 12px;">Send Family Tracker to family with two permanent links that never expire: the Android app download (a plain file, no zip) and this web version for iPhone &amp; iPad.</p><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn-accent" style="padding:10px 16px;font-size:14px;" onclick="shareApp()">🔗 Share this app</button><button class="btn-ghost" style="padding:10px 16px;font-size:14px;" onclick="go(\'share\')">See both links</button></div></section>' +
+        '<section class="card" style="padding:16px;margin-bottom:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 4px;">🔔 Device notifications</h3><p class="dim" style="font-size:13px;margin:0 0 12px;">Real pop-up notifications on this phone — not just inside the app. SOS, crash and missed check-in alerts always push through with vibration; arrivals and chat are your choice. Status: <strong>' + notifPermLabel() + '</strong>. They arrive while the app is open on this device; notifications with the app fully closed need the installed Android app.</p>' +
+        (("Notification" in window) && Notification.permission !== "granted" ? '<button class="btn-accent" style="padding:10px 16px;font-size:14px;margin-bottom:12px;" data-act="enable-notif">Turn on device notifications</button>' : "") +
+        (("Notification" in window) && Notification.permission === "granted" ? '<button class="btn-ghost" style="padding:10px 16px;font-size:14px;margin-bottom:12px;" data-act="test-notif">Send a test notification</button>' : "") +
+        '<div style="display:flex;flex-direction:column;gap:8px;">' +
+          toggleRow("set-devnotif", s.deviceNotifications, "Device notifications on this phone", "") +
+          toggleRow("set-notifarr", s.notifyArrivals, "Arrival, departure & low-battery notifications", "") +
+          toggleRow("set-notifchat", s.notifyChat, "Chat message notifications", "") +
+        "</div></section>" +
+        '<section class="card" style="padding:16px;margin-bottom:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 4px;">🛡️ Safety — no tap needed</h3><p class="dim" style="font-size:13px;margin:0 0 12px;">Built for the moment someone <em>can\'t</em> open the app or tap SOS. Both protections run automatically while the app is open on the phone; a fully closed web app can\'t run sensors or timers — that\'s what the installed Android app adds.</p>' +
+        '<div style="display:flex;flex-direction:column;gap:12px;">' +
+          toggleRow("set-crashon", s.crashDetection, "💥 Crash detection on this device", "A hard impact pops up \"Are you OK?\" — no answer in time and the crash alert + location send themselves.") +
+          '<label><span class="field-label">Seconds to answer the crash check before the alert sends itself</span><input class="input" id="set-crashsecs" type="number" value="' + s.crashCountdownSeconds + '"></label>' +
+          '<label><span class="field-label">Safety check-in length (minutes) — start one from the Map screen</span><input class="input" id="set-safetymins" type="number" value="' + s.safetyCheckMinutes + '"></label>' +
+          '<button class="btn-danger" style="padding:10px 16px;font-size:14px;align-self:flex-start;" data-act="test-crash">💥 Test the crash check (no alert unless the countdown runs out)</button>' +
+        "</div></section>" +
+        '<form id="settings-form" class="card" style="padding:16px;display:flex;flex-direction:column;gap:16px;margin-bottom:16px;"><h3 class="outfit" style="font-weight:700;margin:0;">Circle</h3>' +
+          '<label><span class="field-label">Circle name</span><input class="input" name="circleName" value="' + esc(s.circleName) + '"></label>' +
+          '<label><span class="field-label">Keep history for (days)</span><input class="input" name="historyDays" type="number" value="' + s.historyDays + '"></label>' +
+          '<label><span class="field-label">Low-battery alert at or below (%)</span><input class="input" name="lowBatteryThreshold" type="number" value="' + s.lowBatteryThreshold + '"></label>' +
+          '<label><span class="field-label">Location precision label</span><select class="input" name="sharePrecision"><option value="exact" ' + (s.sharePrecision === "exact" ? "selected" : "") + '>Exact location</option><option value="approximate" ' + (s.sharePrecision === "approximate" ? "selected" : "") + '>Approximate (neighbourhood)</option><option value="place-only" ' + (s.sharePrecision === "place-only" ? "selected" : "") + '>Place only (Home / Work / away)</option></select></label>' +
+          '<p class="dim" style="font-size:13px;margin:0;">Precision is your label for how you use the app — sharing is always controlled per-person with the pause switch below and in People.</p>' +
+          '<button class="btn-accent" style="width:100%;padding:12px;">Save settings</button></form>' +
+        '<section class="card" style="padding:16px;margin-bottom:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 8px;">Sharing switches</h3>' +
+          (state.members.length === 0 ? '<p class="dim" style="font-size:14px;margin:0;">Add people to control their sharing here.</p>' : state.members.map(function (mm) {
+            return '<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-weight:600;font-size:14px;">' + esc(mm.name) + '</span><button data-act="toggle-sharing" data-id="' + mm.id + '" style="border:none;border-radius:999px;font-weight:700;font-size:14px;padding:8px 16px;background:' + (mm.sharingEnabled ? "var(--accent-soft)" : "var(--surface-2)") + ";color:" + (mm.sharingEnabled ? "var(--accent-soft-text)" : "var(--dim)") + ';">' + (mm.sharingEnabled ? "Sharing ON" : "Sharing OFF") + "</button></div>";
+          }).join("")) + "</section>" +
+        '<section class="card" style="padding:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 8px;">What\'s included — free</h3><ul class="dim" style="font-size:14px;line-height:1.7;margin:0;padding-left:18px;">' +
+          "<li>Unlimited people &amp; places (no circle limits)</li><li>Light &amp; dark mode — follows your device or your pick</li><li>Design page — colour styles, accent colours, app logos &amp; your own backdrop photo, saved per device</li><li>Real device notifications for SOS, crash &amp; place alerts</li><li>Crash detection with an automatic alert if you can't answer</li><li>Safety check-in timer — alerts the circle if you go silent</li><li>Arrival / departure alerts for every place</li><li>Full location history — you choose retention &amp; can clear it</li><li>SOS, check-ins, low-battery alerts</li><li>Circle chat with quick messages</li><li>Battery, last-seen, distance, directions &amp; call shortcuts</li><li>Every name, colour, radius &amp; setting editable</li></ul>" +
+          '<h3 class="outfit" style="font-weight:700;margin:16px 0 8px;">Honest note on tracking &amp; safety</h3><p class="dim" style="font-size:14px;margin:0;">This web version runs in your browser and keeps its circle on this device only, so it can\'t follow other phones in the background like an installed Life360 app can, and its crash sensor, safety timer and notifications only run while the app is open on the phone. Each person shares from their own device with Share My Location / Check In, or you set a location manually. Nothing is tracked secretly — sharing can be paused by anyone, anytime. Always-on background tracking, closed-app crash detection and push notifications with the app closed are the installed Android app.</p></section></div>';
+    }
+
+    // ---------- Design view ----------
+    function DesignView() {
+      var preset = PRESETS.find(function (p) { return p.id === design.preset; }) || PRESETS[0];
+      var logo = currentLogo();
+      var selectedSample = design.selectedMixIndex != null ? design.mixSamples[design.selectedMixIndex] : null;
+      var mixLabels = ["Side-by-side split", "Four-picture grid", "Blended 50 / 50", "Circle inset", "Map-pin shape", "Border with bottom strip"];
+      return '<div><h2 class="outfit" style="font-size:20px;font-weight:800;margin:4px 0;">🎨 Design — this device only</h2>' +
+        '<p class="dim" style="font-size:14px;margin:0 0 16px;">Make the app look the way <em>you</em> like it. Every choice here applies instantly and is saved <strong>on this device only</strong> — it never changes anyone else\'s phone, so if your wife wants a different look on her phone, she sets it there and yours stays yours.</p>' +
+        '<section class="card" style="padding:16px;margin-bottom:16px;display:flex;align-items:center;gap:12px;" aria-label="Your current look"><img src="' + esc(logo.src) + '" alt="Your current app logo" style="width:64px;height:64px;border-radius:18px;border:1px solid var(--border);"><div style="flex:1;min-width:0;"><p class="outfit" style="font-weight:800;font-size:16px;margin:0;">Your current look</p><p class="dim" style="font-size:13px;margin:0;">' + esc(preset.name) + " style • " + (design.accent ? "custom accent colour" : preset.name + " accent") + " • " + esc(logo.label) + '</p></div><span class="btn-accent" style="padding:8px 14px;font-size:13px;">Sample</span></section>' +
+        '<section class="card" style="padding:16px;margin-bottom:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 4px;">Style</h3><p class="dim" style="font-size:13px;margin:0 0 12px;">Ready-made whole-app designs. Each one is a full palette that works in light and dark mode — tap one and the whole app changes at once.</p>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">' + PRESETS.map(function (p) {
+          var active = design.preset === p.id;
+          return '<button data-act="design-preset" data-id="' + p.id + '" aria-pressed="' + active + '" aria-label="Design style ' + p.name + '" class="card" style="padding:12px;text-align:left;color:var(--text);' + (active ? "border-color:var(--accent);border-width:2px;" : "") + '"><span style="display:block;height:56px;border-radius:16px;overflow:hidden;position:relative;margin-bottom:8px;background:linear-gradient(120deg,' + p.light.bg + " 0 55%," + p.dark.bg + ' 55% 100%);"><span style="position:absolute;left:8px;top:8px;width:52%;height:18px;border-radius:6px;background:' + p.light.surface + ";border:1px solid " + p.light.border + ';"></span><span style="position:absolute;left:10px;bottom:8px;width:18px;height:18px;border-radius:999px;background:' + p.light.accent + ';"></span><span style="position:absolute;right:10px;bottom:8px;width:18px;height:18px;border-radius:999px;background:' + p.dark.accent + ';"></span></span><span style="display:block;font-weight:700;font-size:15px;">' + p.name + (active ? " ✓" : "") + '</span><span class="dim" style="display:block;font-size:12px;">' + p.blurb + "</span></button>";
+        }).join("") + "</div></section>" +
+        '<section class="card" style="padding:16px;margin-bottom:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 4px;">Accent colour</h3><p class="dim" style="font-size:13px;margin:0 0 12px;">The colour of buttons, highlights and the selected tab. Pick a swatch, or tap the rainbow circle to choose any colour you like. Right now: <strong>' + (design.accent ? "custom (" + design.accent + ")" : "the " + preset.name + " style's accent") + '</strong>.</p>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' + COLORS.map(function (c) { return '<button class="swatch" data-act="design-accent" data-id="' + c + '" aria-label="Accent colour ' + c + '" aria-pressed="' + (design.accent === c) + '" style="background:' + c + ';border-color:' + (design.accent === c ? "var(--text)" : "transparent") + ';"></button>'; }).join("") +
+        '<label aria-label="Pick a custom accent colour" style="position:relative;width:40px;height:40px;border-radius:999px;border:4px solid ' + (design.accent && COLORS.indexOf(design.accent) < 0 ? "var(--text)" : "var(--border)") + ';overflow:hidden;cursor:pointer;background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);display:inline-block;"><input type="color" id="accent-picker" value="' + (design.accent || "#0F766E") + '" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;"></label>' +
+        (design.accent ? '<button class="btn-ghost" style="padding:8px 14px;font-size:14px;" data-act="design-accent-reset">Use the style\'s accent</button>' : "") + "</div></section>" +
+        '<section class="card" style="padding:16px;margin-bottom:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 4px;">App logo</h3><p class="dim" style="font-size:13px;margin:0 0 12px;">The logo shown at the top of the app (and as this device\'s tab icon). The starting logo is <strong>Example 8</strong> — the design picked for the app. Tap any design to use it here instead; it only changes on this device.</p>' +
+        '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">' + LOGOS.map(function (l) {
+          var active = design.logo === l.id;
+          return '<button data-act="design-logo" data-id="' + l.id + '" aria-pressed="' + active + '" aria-label="App logo: ' + esc(l.label) + '" class="card" style="padding:6px;color:var(--text);' + (active ? "border-color:var(--accent);border-width:2px;" : "") + '"><img src="' + l.src + '" alt="" style="width:100%;aspect-ratio:1;border-radius:12px;display:block;"><span style="display:block;font-size:11px;font-weight:700;margin-top:6px;line-height:1.3;">' + esc(l.label) + (active ? " ✓" : "") + "</span></button>";
+        }).join("") +
+        (design.customMix ? '<button data-act="design-logo" data-id="' + MY_MIX_ID + '" aria-pressed="' + (design.logo === MY_MIX_ID) + '" aria-label="App logo: My Mix" class="card" style="padding:6px;color:var(--text);' + (design.logo === MY_MIX_ID ? "border-color:var(--accent);border-width:2px;" : "") + '"><img src="' + design.customMix + '" alt="" style="width:100%;aspect-ratio:1;border-radius:12px;display:block;"><span style="display:block;font-size:11px;font-weight:700;margin-top:6px;line-height:1.3;">My Mix' + (design.logo === MY_MIX_ID ? " ✓" : "") + "</span></button>" : "") + "</div>" +
+        '<div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);"><h4 class="outfit" style="font-weight:700;margin:0 0 4px;">🧩 Logo Mixer — make a logo from your own pictures</h4>' +
+        '<p class="dim" style="font-size:13px;margin:0 0 12px;">Upload 2 to 4 of your own pictures, tap <strong>Make samples</strong>, and the mixer builds 6 different logos from them right here on this device. Tap the one you like, then tap <strong>Use as my logo</strong>. Your pictures and mixes are saved <strong>on this device only</strong> — they are never sent anywhere.</p>' +
+        (design.mixerImages.length ? '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' + design.mixerImages.map(function (src, i) {
+          return '<span style="position:relative;display:block;width:64px;height:64px;"><img src="' + src + '" alt="Mixer picture ' + (i + 1) + '" style="width:64px;height:64px;border-radius:12px;border:1px solid var(--border);object-fit:cover;display:block;"><button data-act="mixer-remove" data-id="' + i + '" aria-label="Remove mixer picture ' + (i + 1) + '" style="position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:999px;background:#DC2626;color:#fff;border:none;font-weight:800;font-size:14px;">✕</button><span style="position:absolute;bottom:4px;left:4px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;">' + (i + 1) + "</span></span>";
+        }).join("") + "</div>" : "") +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+          (design.mixerImages.length < 4 ? '<label class="btn-accent" style="padding:10px 16px;font-size:14px;cursor:pointer;">📷 Add a picture (' + design.mixerImages.length + '/4)<input type="file" accept="image/*" id="mixer-file" style="display:none;" aria-label="Add a picture to the Logo Mixer"></label>' : "") +
+          '<button class="btn-ghost" style="padding:10px 16px;font-size:14px;" data-act="mixer-make" ' + (design.mixerImages.length < 2 ? "disabled" : "") + '>✨ Make samples</button></div>' +
+        (design.mixerImages.length < 2 ? '<p class="dim" style="font-size:13px;margin:8px 0 0;">Add at least 2 pictures to make samples — you have ' + design.mixerImages.length + " so far.</p>" : "") +
+        '<p id="mix-err" style="display:none;font-size:14px;font-weight:600;color:var(--danger);margin:8px 0 0;"></p>' +
+        (design.mixSamples.length === 6 ? '<div style="margin-top:16px;"><p class="dim" style="font-size:13px;margin:0 0 8px;">Your 6 samples — tap one to select it:</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;" role="radiogroup" aria-label="Logo mix samples">' + design.mixSamples.map(function (src, i) {
+          var active = design.selectedMixIndex === i;
+          return '<button data-act="mixer-select" data-id="' + i + '" role="radio" aria-checked="' + active + '" aria-label="Mix sample ' + (i + 1) + ": " + mixLabels[i] + '" class="card" style="padding:6px;color:var(--text);' + (active ? "border-color:var(--accent);border-width:2px;" : "") + '"><img src="' + src + '" alt="" style="width:100%;aspect-ratio:1;border-radius:12px;display:block;"><span style="display:block;font-size:11px;font-weight:700;margin-top:6px;line-height:1.3;">' + mixLabels[i] + (active ? " ✓" : "") + "</span></button>";
+        }).join("") + '</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;"><button class="btn-accent" style="padding:10px 16px;font-size:14px;" data-act="mixer-use" ' + (selectedSample ? "" : "disabled") + '>Use as my logo</button><button class="btn-ghost" style="padding:10px 16px;font-size:14px;" data-act="mixer-save" ' + (selectedSample || design.customMix ? "" : "disabled") + '>💾 Save my logo picture</button></div>' + (!selectedSample ? '<p class="dim" style="font-size:13px;margin:8px 0 0;">Tap a sample above first, then “Use as my logo”.</p>' : "") + "</div>" : "") +
+        (design.mixSamples.length !== 6 && design.customMix ? '<div style="margin-top:12px;"><button class="btn-ghost" style="padding:10px 16px;font-size:14px;" data-act="mixer-save">💾 Save my logo picture</button></div>' : "") +
+        '<p class="dim" style="font-size:13px;margin:12px 0 0;">On the web, the installed app\'s home-screen icon stays the standard one — Android only allows built-in pictures for a real app icon. The Android app version of Family Tracker can put your mix on the home screen as a shortcut.</p>' +
+        '<div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);"><label style="display:flex;align-items:flex-start;gap:8px;font-size:14px;font-weight:600;"><input type="checkbox" id="design-animate" role="switch" aria-label="Animate my logo" ' + (design.animateLogo && design.mixerImages.length >= 2 ? "checked" : "") + (design.mixerImages.length < 2 ? " disabled" : "") + ' style="width:20px;height:20px;margin-top:2px;"><span>Animate my logo<span class="dim" style="display:block;font-weight:400;font-size:13px;">The logo at the top of the app gently crossfades through your uploaded pictures. Needs at least 2 mixer pictures.</span></span></label>' +
+        '<p class="dim" style="font-size:13px;margin:8px 0 0;">Animation plays inside the app only — home-screen and tab icons are always a still picture.</p></div>' +
+        "</div></section>" +
+        '<section class="card" style="padding:16px;margin-bottom:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 4px;">Backdrop photo</h3><p class="dim" style="font-size:13px;margin:0 0 12px;">Use your own photo or artwork as the app\'s backdrop, behind everything. It\'s stored on this device only (a smaller copy, so it fits). Cards and text stay on solid backgrounds — and the strength slider keeps everything readable.</p>' +
+        (design.backdrop ?
+          '<img src="' + design.backdrop + '" alt="Your backdrop photo" style="width:100%;height:160px;object-fit:cover;border-radius:16px;border:1px solid var(--border);display:block;margin-bottom:12px;"><label><span class="field-label">Backdrop strength: ' + design.backdropStrength + '% — lower keeps text easier to read</span><input type="range" id="backdrop-strength" min="0" max="100" step="5" value="' + design.backdropStrength + '" style="width:100%;" aria-label="Backdrop strength"></label><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;"><label class="btn-accent" style="padding:10px 16px;font-size:14px;cursor:pointer;">🖼️ Change photo<input type="file" accept="image/*" id="backdrop-file" style="display:none;" aria-label="Change backdrop photo"></label><button class="btn-danger" style="padding:10px 16px;font-size:14px;" data-act="backdrop-remove">Remove backdrop</button></div>'
+          : '<label class="btn-accent" style="padding:10px 16px;font-size:14px;cursor:pointer;display:inline-flex;">🖼️ Choose a photo or artwork<input type="file" accept="image/*" id="backdrop-file" style="display:none;" aria-label="Choose a backdrop photo or artwork"></label>') +
+        '<p id="bd-err" style="display:none;font-size:14px;font-weight:600;color:var(--danger);margin:8px 0 0;"></p></section>' +
+        '<section class="card" style="padding:16px;margin-bottom:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 4px;">Text &amp; reading</h3><p class="dim" style="font-size:13px;margin:0 0 12px;">Bigger text scales the whole app up. High contrast makes text, secondary text and borders stronger in every style.</p>' +
+        '<div style="display:flex;gap:8px;margin-bottom:12px;" role="radiogroup" aria-label="Text size">' + [["standard", "Standard"], ["large", "Large"], ["xlarge", "Extra large"]].map(function (t) {
+          var active = design.textSize === t[0];
+          return '<button data-act="design-textsize" data-id="' + t[0] + '" role="radio" aria-checked="' + active + '" class="btn-ghost" style="flex:1;padding:10px;font-size:14px;' + (active ? "border-color:var(--accent);border-width:2px;color:var(--accent);" : "") + '">' + t[1] + "</button>";
+        }).join("") + "</div>" +
+        '<label style="display:flex;align-items:flex-start;gap:8px;font-size:14px;font-weight:600;"><input type="checkbox" id="design-contrast" ' + (design.highContrast ? "checked" : "") + ' style="width:20px;height:20px;margin-top:2px;"><span>High contrast<span class="dim" style="display:block;font-weight:400;font-size:13px;">Stronger text and outlines — easier to read in bright sunlight or with low vision.</span></span></label></section>' +
+        '<section class="card" style="padding:16px;margin-bottom:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 4px;">🎨 Appearance — light &amp; dark</h3><p class="dim" style="font-size:13px;margin:0 0 12px;">The same light / dark control as Settings (and the 🌗 button at the top). Your style above has a matching palette for whichever you pick.</p>' +
+        '<div style="display:flex;gap:8px;" role="radiogroup" aria-label="Theme">' + [["system", "🌗 System"], ["light", "☀️ Light"], ["dark", "🌙 Dark"]].map(function (t) {
+          var active = state.settings.themeMode === t[0];
+          return '<button data-act="set-theme" data-id="' + t[0] + '" role="radio" aria-checked="' + active + '" class="btn-ghost" style="flex:1;padding:10px;font-size:14px;' + (active ? "border-color:var(--accent);border-width:2px;color:var(--accent);" : "") + '">' + t[1] + "</button>";
+        }).join("") + "</div></section>" +
+        '<section class="card" style="padding:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 8px;">Good to know</h3><ul class="dim" style="font-size:14px;line-height:1.6;margin:0;padding-left:4px;list-style:none;display:flex;flex-direction:column;gap:6px;">' +
+          '<li>• <strong style="color:var(--text);">This device only:</strong> design choices are saved on this phone and never sent anywhere — they can\'t change the app on anyone else\'s device.</li>' +
+          '<li>• <strong style="color:var(--text);">Safety is untouched:</strong> design never affects SOS, crash detection, the safety check-in timer, places or alerts. They work exactly the same in every design.</li>' +
+          '<li>• <strong style="color:var(--text);">The one shared setting:</strong> light / dark above is the circle-wide appearance setting from Settings; everything else on this page is yours alone.</li></ul>' +
+          '<button class="btn-danger" style="width:100%;padding:12px;margin-top:16px;" data-act="design-reset">Reset design to defaults</button></section></div>';
+    }
+
+    // ---------- Draw ----------
+    var DRAW_KEY = "family-tracker-drawing-v1";
+    var DRAW_COLORS = ["#1C2321", "#DC2626", "#EA580C", "#D97706", "#059669", "#2563EB", "#7C3AED", "#DB2777", "#0891B2", "#FFFFFF"];
+    var PAD_BG = { light: "#FFFFFF", dark: "#1A1A1A" };
+    var drawState = loadDrawState();
+    var drawTool = "pen", drawColor = "#2563EB", drawSize = 6, drawExpanded = false, drawRedo = [];
+    function filterStrokes(arr) {
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (s) { return s && typeof s === "object" && Array.isArray(s.points); }).slice(0, 2000);
+    }
+    function loadDrawState() {
+      try {
+        var raw = localStorage.getItem(DRAW_KEY);
+        if (!raw) return { strokes: [], padMode: "light" };
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return { strokes: filterStrokes(parsed), padMode: "light" };
+        if (parsed && typeof parsed === "object") return { strokes: filterStrokes(parsed.strokes), padMode: parsed.padMode === "dark" ? "dark" : "light" };
+      } catch (e) {}
+      return { strokes: [], padMode: "light" };
+    }
+    function saveDrawState() {
+      try { localStorage.setItem(DRAW_KEY, JSON.stringify({ strokes: drawState.strokes, padMode: drawState.padMode })); }
+      catch (e) { setNotice("This device's storage is full, so the drawing can't auto-save right now — use Save picture to keep a copy."); }
+    }
+    function paintStroke(ctx, s, w, h) {
+      if (!s.points.length) return;
+      ctx.save();
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.lineWidth = Math.max(1, s.size * (w / 360));
+      if (s.tool === "eraser") { ctx.globalCompositeOperation = "destination-out"; ctx.globalAlpha = 1; ctx.strokeStyle = "rgba(0,0,0,1)"; }
+      else if (s.tool === "marker") { ctx.globalAlpha = 0.9; ctx.strokeStyle = s.color; }
+      else if (s.tool === "highlighter") { ctx.globalAlpha = 0.35; ctx.strokeStyle = s.color; }
+      else { ctx.globalAlpha = 1; ctx.strokeStyle = s.color; }
+      ctx.beginPath();
+      var p0 = s.points[0];
+      ctx.moveTo(p0.x * w, p0.y * h);
+      if (s.points.length === 1) ctx.lineTo(p0.x * w + 0.01, p0.y * h + 0.01);
+      else for (var i = 1; i < s.points.length; i++) ctx.lineTo(s.points[i].x * w, s.points[i].y * h);
+      ctx.stroke();
+      ctx.restore();
+    }
+    function DrawView() {
+      var tools = [["pen", "🖊️ Pen"], ["marker", "🖍️ Marker"], ["highlighter", "🖌️ Highlighter"], ["eraser", "🧽 Eraser"]];
+      return '<div><h2 class="outfit" style="font-size:20px;font-weight:800;margin:4px 0;">✏️ Draw</h2>' +
+        '<p class="dim" style="font-size:14px;margin:0 0 16px;">A drawing pad that saves itself on this device as you draw. The pad has its own Light / Dark choice below — it changes only the pad, never the app\'s theme. Saved pictures use the pad colour you\'ve picked.</p>' +
+        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;" role="radiogroup" aria-label="Pad colour"><span style="font-size:14px;font-weight:700;">Pad:</span>' +
+          '<button data-act="draw-padmode" data-id="light" role="radio" aria-checked="' + (drawState.padMode === "light") + '" class="chip" style="' + (drawState.padMode === "light" ? "border-color:var(--accent);border-width:2px;" : "") + '">☀️ Light</button>' +
+          '<button data-act="draw-padmode" data-id="dark" role="radio" aria-checked="' + (drawState.padMode === "dark") + '" class="chip" style="' + (drawState.padMode === "dark" ? "border-color:var(--accent);border-width:2px;" : "") + '">🌙 Dark</button>' +
+          '<button class="btn-accent" style="padding:8px 16px;font-size:14px;margin-left:auto;" data-act="draw-expand">' + (drawExpanded ? "✕ Close pad" : "⛶ Expand") + "</button></div>" +
+        '<div id="draw-wrap" style="' + (drawExpanded ? "position:fixed;inset:0;z-index:40;background:var(--bg);padding:12px;padding-top:calc(12px + env(safe-area-inset-top));display:flex;flex-direction:column;" : "") + '">' +
+          (drawExpanded ? '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;"><strong class="outfit">✏️ Draw — expanded</strong><button class="btn-accent" style="padding:8px 16px;font-size:14px;" data-act="draw-expand">✕ Close pad</button></div>' : "") +
+          '<div id="draw-box" style="position:relative;width:100%;' + (drawExpanded ? "flex:1;" : "height:380px;") + 'border-radius:20px;border:1px solid var(--border);overflow:hidden;background:' + PAD_BG[drawState.padMode] + ';">' +
+            '<canvas id="draw-canvas" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;" aria-label="Drawing pad"></canvas></div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">' + tools.map(function (t) {
+            return '<button data-act="draw-tool" data-id="' + t[0] + '" aria-pressed="' + (drawTool === t[0]) + '" class="chip" style="' + (drawTool === t[0] ? "border-color:var(--accent);border-width:2px;background:var(--accent-soft);" : "") + '">' + t[1] + "</button>";
+          }).join("") + "</div>" +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;">' + DRAW_COLORS.map(function (c) {
+            return '<button class="swatch" data-act="draw-color" data-id="' + c + '" aria-label="Draw colour ' + c + '" style="width:36px;height:36px;background:' + c + ';border-color:' + (drawColor === c ? "var(--text)" : "var(--border)") + ';"></button>';
+          }).join("") +
+          '<label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;margin-left:4px;">Size <input type="range" id="draw-size" min="2" max="24" step="1" value="' + drawSize + '" aria-label="Brush size"></label></div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">' +
+            '<button class="btn-ghost" style="padding:10px 16px;font-size:14px;" data-act="draw-undo" ' + (drawState.strokes.length ? "" : "disabled") + '>↩ Undo</button>' +
+            '<button class="btn-ghost" style="padding:10px 16px;font-size:14px;" data-act="draw-redo" ' + (drawRedo.length ? "" : "disabled") + '>↪ Redo</button>' +
+            '<button class="btn-accent" style="padding:10px 16px;font-size:14px;" data-act="draw-save">💾 Save picture</button>' +
+            '<button class="btn-ghost" style="padding:10px 16px;font-size:14px;" data-act="draw-backdrop">🖼️ Use as backdrop</button>' +
+            '<button class="btn-danger" style="padding:10px 16px;font-size:14px;" data-act="draw-clear">Clear</button></div>' +
+          '<p class="dim" style="font-size:12px;margin:12px 0 0;">Expand makes the pad fill the screen — the drawing does not move or change, and turning your phone is safe too: strokes are stored by position on the pad, so they redraw exactly where they belong at any size.</p>' +
+        "</div></div>";
+    }
+    var drawActive = null;
+    function drawRedraw() {
+      var canvas = $("#draw-canvas");
+      if (!canvas) return;
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawState.strokes.forEach(function (s) { paintStroke(ctx, s, canvas.width, canvas.height); });
+      if (drawActive) paintStroke(ctx, drawActive, canvas.width, canvas.height);
+    }
+    function drawFit() {
+      var box = $("#draw-box"), canvas = $("#draw-canvas");
+      if (!box || !canvas) return;
+      var rect = box.getBoundingClientRect();
+      var dpr = Math.min(3, window.devicePixelRatio || 1);
+      var w = Math.max(1, Math.round(rect.width * dpr)), h = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      drawRedraw();
+    }
+    function drawRenderExport(pxWidth) {
+      var c = document.createElement("canvas");
+      c.width = pxWidth; c.height = Math.round(pxWidth * 0.9);
+      var bg = c.getContext("2d");
+      bg.fillStyle = PAD_BG[drawState.padMode]; bg.fillRect(0, 0, c.width, c.height);
+      var layer = document.createElement("canvas");
+      layer.width = c.width; layer.height = c.height;
+      var lx = layer.getContext("2d");
+      drawState.strokes.forEach(function (s) { paintStroke(lx, s, layer.width, layer.height); });
+      bg.drawImage(layer, 0, 0);
+      return c;
+    }
+    function bindDraw() {
+      var canvas = $("#draw-canvas");
+      if (!canvas) return;
+      drawFit();
+      var onResize = function () { drawFit(); };
+      window.addEventListener("resize", onResize);
+      window.addEventListener("orientationchange", onResize);
+      function pointOf(e) {
+        var rect = canvas.getBoundingClientRect();
+        var t = e.touches && e.touches[0] ? e.touches[0] : e;
+        return { x: Math.min(1, Math.max(0, (t.clientX - rect.left) / rect.width)), y: Math.min(1, Math.max(0, (t.clientY - rect.top) / rect.height)) };
+      }
+      function start(e) { e.preventDefault(); drawActive = { tool: drawTool, color: drawColor, size: drawSize, points: [pointOf(e)] }; drawRedraw(); }
+      function move(e) { if (!drawActive) return; e.preventDefault(); drawActive.points.push(pointOf(e)); drawRedraw(); }
+      function end() {
+        if (!drawActive) return;
+        if (drawActive.points.length) { drawState.strokes.push(drawActive); drawRedo = []; saveDrawState(); }
+        drawActive = null; drawRedraw();
+        // refresh undo/redo disabled states without a full re-render mid-gesture
+        var u = $('[data-act="draw-undo"]'); if (u) u.disabled = drawState.strokes.length === 0;
+      }
+      canvas.addEventListener("pointerdown", start);
+      canvas.addEventListener("pointermove", move);
+      canvas.addEventListener("pointerup", end);
+      canvas.addEventListener("pointercancel", end);
+      canvas.addEventListener("pointerleave", end);
+      var sizeEl = $("#draw-size");
+      if (sizeEl) sizeEl.addEventListener("input", function () { drawSize = Number(sizeEl.value) || 6; });
+    }
+
+    // ---------- Settings helpers ----------
+    function saveSettingsPatch(patch) {
+      state.settings = Object.assign({}, state.settings, patch);
+      saveState(); applyDesign(); renderHeader();
+    }
+    function enableNotifications() {
+      if (!("Notification" in window)) { setNotice("This browser doesn't support device notifications."); return; }
+      Notification.requestPermission().then(function (p) {
+        if (p === "granted") { deviceNotify("Family Tracker", "Device notifications are on — alerts will pop up here even outside the app view.", false); setNotice("Device notifications are on ✓"); }
+        else setNotice("Notifications weren't allowed — you can turn them on in your browser/site settings.");
+        render();
+      }).catch(function () { setNotice("Couldn't request notification permission on this device."); });
+    }
+
+    // ---------- Image helpers (Design) ----------
+    function loadImgEl(src) {
+      return new Promise(function (resolve, reject) {
+        var img = new Image();
+        img.onload = function () { resolve(img); };
+        img.onerror = function () { reject(new Error("load failed")); };
+        img.src = src;
+      });
+    }
+    function fileToDataUrl(file, maxPx, quality, cb, errCb) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var scale = Math.min(1, maxPx / Math.max(img.width, img.height));
+          var c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(img.width * scale));
+          c.height = Math.max(1, Math.round(img.height * scale));
+          var cx = c.getContext("2d");
+          if (!cx) throw new Error("no canvas");
+          cx.drawImage(img, 0, 0, c.width, c.height);
+          cb(c.toDataURL("image/jpeg", quality));
+        } catch (e) { errCb(); }
+        URL.revokeObjectURL(url);
+      };
+      img.onerror = function () { errCb(); URL.revokeObjectURL(url); };
+      img.src = url;
+    }
+    function drawCover(cx, img, x, y, w, h) {
+      var scale = Math.max(w / img.width, h / img.height);
+      var sw = w / scale, sh = h / scale;
+      var sx = (img.width - sw) / 2, sy = (img.height - sh) / 2;
+      cx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+    function makeMixSamples() {
+      if (design.mixerImages.length < 2) return;
+      var errEl = $("#mix-err");
+      var imgs = [];
+      var chain = Promise.resolve();
+      design.mixerImages.forEach(function (src) { chain = chain.then(function () { return loadImgEl(src).then(function (im) { imgs.push(im); }); }); });
+      chain.then(function () {
+        var p1 = imgs[0], p2 = imgs[1];
+        function pick(i) { return imgs[i % imgs.length]; }
+        var preset = PRESETS.find(function (p) { return p.id === design.preset; }) || PRESETS[0];
+        var accent = design.accent || preset.light.accent;
+        var S = 512, samples = [];
+        function newCanvas() { var c = document.createElement("canvas"); c.width = S; c.height = S; return c; }
+        var c, cx;
+        c = newCanvas(); cx = c.getContext("2d"); drawCover(cx, p1, 0, 0, S / 2, S); drawCover(cx, p2, S / 2, 0, S / 2, S); samples.push(c.toDataURL("image/jpeg", 0.88));
+        c = newCanvas(); cx = c.getContext("2d"); drawCover(cx, pick(0), 0, 0, S / 2, S / 2); drawCover(cx, pick(1), S / 2, 0, S / 2, S / 2); drawCover(cx, pick(2), 0, S / 2, S / 2, S / 2); drawCover(cx, pick(3), S / 2, S / 2, S / 2, S / 2); samples.push(c.toDataURL("image/jpeg", 0.88));
+        c = newCanvas(); cx = c.getContext("2d"); drawCover(cx, p1, 0, 0, S, S); cx.globalAlpha = 0.5; drawCover(cx, p2, 0, 0, S, S); cx.globalAlpha = 1; samples.push(c.toDataURL("image/jpeg", 0.88));
+        c = newCanvas(); cx = c.getContext("2d"); drawCover(cx, p1, 0, 0, S, S);
+        var r = 105, ccx = S - r - 26, ccy = S - r - 26;
+        cx.save(); cx.beginPath(); cx.arc(ccx, ccy, r, 0, Math.PI * 2); cx.clip(); drawCover(cx, p2, ccx - r, ccy - r, r * 2, r * 2); cx.restore();
+        cx.beginPath(); cx.arc(ccx, ccy, r, 0, Math.PI * 2); cx.lineWidth = 12; cx.strokeStyle = "#FFFFFF"; cx.stroke();
+        samples.push(c.toDataURL("image/jpeg", 0.88));
+        c = newCanvas(); cx = c.getContext("2d"); cx.fillStyle = accent; cx.fillRect(0, 0, S, S);
+        cx.save(); cx.beginPath(); cx.arc(256, 205, 155, Math.PI * 0.78, Math.PI * 2.22, false); cx.lineTo(256, 478); cx.closePath(); cx.clip(); drawCover(cx, p1, 0, 0, S, S); cx.restore();
+        samples.push(c.toDataURL("image/jpeg", 0.88));
+        c = newCanvas(); cx = c.getContext("2d"); cx.fillStyle = accent; cx.fillRect(0, 0, S, S);
+        var b = 30, stripH = 110;
+        drawCover(cx, p1, b, b, S - b * 2, S - b * 2 - stripH); drawCover(cx, p2, b, S - b - stripH, S - b * 2, stripH);
+        samples.push(c.toDataURL("image/jpeg", 0.88));
+        updateDesign({ mixSamples: samples, selectedMixIndex: null });
+        setNotice("6 logo samples made from your pictures ✓ — tap one to pick it.");
+        render();
+      }).catch(function () {
+        if (errEl) { errEl.style.display = "block"; errEl.textContent = "Couldn't make the samples on this device — try removing a picture and adding it again."; }
+      });
+    }
+
+    // ---------- Map rotation listeners ----------
+    (function initRotation() {
+      function updateAngle() { try { screenAngle = (window.screen && window.screen.orientation && window.screen.orientation.angle) || 0; } catch (e) {} if (view === "map" && mapRotateMode === "screen") updateMapSpin(); }
+      window.addEventListener("orientationchange", updateAngle);
+      try { if (window.screen && window.screen.orientation) window.screen.orientation.addEventListener("change", updateAngle); } catch (e) {}
+      var onOrient = function (e) {
+        if (mapRotateMode !== "compass") return;
+        var raw = null;
+        if (typeof e.webkitCompassHeading === "number" && !isNaN(e.webkitCompassHeading)) raw = e.webkitCompassHeading;
+        else if (e.alpha != null) raw = (360 - e.alpha) % 360;
+        if (raw == null || isNaN(raw)) return;
+        if (headingSmooth == null) { headingSmooth = raw; heading = raw; }
+        else { var delta = ((raw - headingSmooth + 540) % 360) - 180; headingSmooth = headingSmooth + delta * 0.3; heading = ((headingSmooth % 360) + 360) % 360; }
+        updateMapSpin();
+        var btn = $("#map-rotate-btn");
+        if (btn && view === "map") btn.textContent = "🧭 Rotate: compass " + Math.round(heading) + "° " + compassPoint(heading);
+      };
+      window.addEventListener("deviceorientationabsolute", onOrient, true);
+      window.addEventListener("deviceorientation", onOrient, true);
+    })();
+    function updateMapSpin() {
+      var spin = $("#map-spin");
+      if (!spin) return;
+      var rot = mapRotationDeg();
+      spin.style.transform = "rotate(" + rot + "deg)";
+      spin.style.inset = mapRotateMode !== "off" ? "-21%" : "0";
+    }
+    function cycleMapRotate() {
+      var next = mapRotateMode === "off" ? "compass" : mapRotateMode === "compass" ? "screen" : "off";
+      function apply(mode, msg) {
+        mapRotateMode = mode;
+        try { localStorage.setItem("family-tracker-map-rotate-v1", mode); } catch (e) {}
+        if (msg) setNotice(msg);
+        render();
+      }
+      if (next === "compass") {
+        var doe = window.DeviceOrientationEvent;
+        if (doe && typeof doe.requestPermission === "function") {
+          doe.requestPermission().then(function (res) {
+            if (res !== "granted") { apply("screen", "Compass permission wasn't allowed — map rotation by compass needs it. You can still use “Rotate: screen” mode."); return; }
+            headingSmooth = null;
+            apply("compass", "Map rotation: compass — the map turns so the way your phone is pointing is up. Hold the phone flat for the steadiest reading.");
+          }).catch(function () { apply("screen", "Couldn't get compass permission on this device — switched to screen rotation."); });
+          return;
+        }
+        headingSmooth = null;
+        apply("compass", "Map rotation: compass — the map turns so the way your phone is pointing is up. Hold the phone flat for the steadiest reading.");
+      } else if (next === "screen") apply("screen", "Map rotation: screen — the map turns when your phone rotates. If your phone's auto-rotate is locked, it stays put, just like your phone setting.");
+      else apply("off", "Map rotation off — north is up.");
+    }
+
+    // ---------- View binding ----------
+    function formErr(form, msg) {
+      var el = form.querySelector(".form-err");
+      if (el) { el.style.display = "block"; el.textContent = msg; }
+    }
+    function bindColorPicker(containerSel, form) {
+      var box = $(containerSel);
+      if (!box || !form) return;
+      $$(".swatch", box).forEach(function (b) {
+        b.addEventListener("click", function () {
+          form.querySelector('[name="color"]').value = b.getAttribute("data-color");
+          $$(".swatch", box).forEach(function (x) { x.style.borderColor = "transparent"; });
+          b.style.borderColor = "var(--text)";
+        });
+      });
+    }
+    function bindIconPicker(form) {
+      if (!form) return;
+      $$(".icon-picker [data-icon]", form).forEach(function (b) {
+        b.addEventListener("click", function () {
+          form.querySelector('[name="icon"]').value = b.getAttribute("data-icon");
+          $$(".icon-picker [data-icon]", form).forEach(function (x) { x.style.borderColor = "var(--border)"; x.style.borderWidth = "1px"; });
+          b.style.borderColor = "var(--accent)"; b.style.borderWidth = "2px";
+        });
+      });
+      var range = form.querySelector('[name="radius"]');
+      if (range) range.addEventListener("input", function () { var out = form.querySelector(".radius-out"); if (out) out.textContent = range.value; });
+    }
+    function bindView() {
+      // Delegated actions
+      $$("[data-act]").forEach(function (el) {
+        if (el.getAttribute("data-act") === "guide-tick") return; // handled with change below
+        el.addEventListener("click", function () { handleAct(el.getAttribute("data-act"), el.getAttribute("data-id"), el); });
+      });
+      $$('[data-act="guide-tick"]').forEach(function (cb) {
+        cb.addEventListener("change", function () {
+          var id = cb.getAttribute("data-id");
+          if (cb.checked) { if (guideDone.indexOf(id) < 0) guideDone.push(id); }
+          else guideDone = guideDone.filter(function (x) { return x !== id; });
+          try { localStorage.setItem(GUIDE_KEY, JSON.stringify(guideDone)); } catch (e) {}
+          var y = window.scrollY;
+          render();
+          window.scrollTo(0, y);
+        });
+      });
+      if (view === "map") {
+        mountMap();
+        var rb = $("#map-rotate-btn"); if (rb) rb.addEventListener("click", cycleMapRotate);
+        var nb = $("#map-north-btn"); if (nb) nb.addEventListener("click", function () { mapRotateMode = "off"; headingSmooth = null; try { localStorage.setItem("family-tracker-map-rotate-v1", "off"); } catch (e) {} setNotice("Map rotation off — north is up."); render(); });
+        var eb = $("#map-expand-btn"); if (eb) eb.addEventListener("click", function () { mapExpanded = !mapExpanded; document.body.style.overflow = mapExpanded ? "hidden" : ""; render(); });
+      }
+      if (view === "people") {
+        var addForm = $("#add-member-form");
+        if (addForm) {
+          bindColorPicker("#add-colors", addForm);
+          addForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var fd = new FormData(addForm);
+            var name = String(fd.get("name") || "").trim();
+            if (!name) { formErr(addForm, "Please enter a name."); return; }
+            state.members.push({ id: nextId(), name: name, relation: String(fd.get("relation") || "").trim(), phone: String(fd.get("phone") || "").trim(), color: String(fd.get("color") || COLORS[0]), isMe: !!fd.get("isMe"), sharingEnabled: true, batteryLevel: null, lastLat: null, lastLng: null, lastAddress: "", lastPlaceName: "", lastSeenAt: null, createdAt: nowIso() });
+            saveState(); render();
+          });
+        }
+        var editForm = $("#edit-member-form");
+        if (editForm) {
+          bindColorPicker("#edit-colors", editForm);
+          editForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var id = Number(editForm.getAttribute("data-id"));
+            var mm = state.members.find(function (x) { return x.id === id; });
+            if (!mm) return;
+            var fd = new FormData(editForm);
+            mm.name = String(fd.get("name") || "").trim() || mm.name;
+            mm.relation = String(fd.get("relation") || "").trim();
+            mm.phone = String(fd.get("phone") || "").trim();
+            mm.color = String(fd.get("color") || mm.color);
+            mm.isMe = !!fd.get("isMe");
+            mm.sharingEnabled = !!fd.get("sharing");
+            var batt = String(fd.get("battery") || "");
+            mm.batteryLevel = batt === "" ? null : Number(batt);
+            editingMemberId = null;
+            saveState(); render();
+          });
+        }
+        var manForm = $("#manual-form");
+        if (manForm) {
+          manForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var id = Number(manForm.getAttribute("data-id"));
+            var mm = state.members.find(function (x) { return x.id === id; });
+            if (!mm) return;
+            var fd = new FormData(manForm);
+            var lat = Number(fd.get("lat")), lng = Number(fd.get("lng"));
+            if (!fd.get("lat") || !fd.get("lng") || isNaN(lat) || isNaN(lng)) { formErr(manForm, "Enter valid latitude and longitude."); return; }
+            var batt = String(fd.get("battery") || "");
+            logLocation(mm, lat, lng, String(fd.get("address") || "").trim(), batt === "" ? null : Number(batt), "", "manual");
+            manualForId = null;
+            setNotice("Location updated ✓");
+            render();
+          });
+        }
+      }
+      if (view === "places") {
+        var addP = $("#add-place-form");
+        if (addP) {
+          bindIconPicker(addP);
+          var useMine = $("#place-use-mine");
+          if (useMine) useMine.addEventListener("click", function () {
+            if (!navigator.geolocation) return;
+            navigator.geolocation.getCurrentPosition(function (p) { addP.querySelector('[name="lat"]').value = p.coords.latitude.toFixed(6); addP.querySelector('[name="lng"]').value = p.coords.longitude.toFixed(6); }, function () { formErr(addP, "Couldn't get your location."); });
+          });
+          addP.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var fd = new FormData(addP);
+            var name = String(fd.get("name") || "").trim();
+            if (!name) { formErr(addP, "Give the place a name."); return; }
+            var lat = Number(fd.get("lat")), lng = Number(fd.get("lng"));
+            if (!fd.get("lat") || !fd.get("lng") || isNaN(lat) || isNaN(lng)) { formErr(addP, "Add coordinates — tap Use my location or pick a person's last location."); return; }
+            state.places.push({ id: nextId(), name: name, address: String(fd.get("address") || "").trim(), lat: lat, lng: lng, radiusMeters: Number(fd.get("radius")) || 150, icon: String(fd.get("icon") || "🏠"), notifyArrive: true, notifyLeave: true, createdAt: nowIso() });
+            saveState(); render();
+          });
+        }
+        var editP = $("#edit-place-form");
+        if (editP) {
+          bindIconPicker(editP);
+          editP.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var id = Number(editP.getAttribute("data-id"));
+            var p = state.places.find(function (x) { return x.id === id; });
+            if (!p) return;
+            var fd = new FormData(editP);
+            p.name = String(fd.get("name") || "").trim() || p.name;
+            p.address = String(fd.get("address") || "").trim();
+            p.lat = Number(fd.get("lat")); p.lng = Number(fd.get("lng"));
+            p.radiusMeters = Number(fd.get("radius")) || 150;
+            p.icon = String(fd.get("icon") || p.icon);
+            p.notifyArrive = !!fd.get("arr"); p.notifyLeave = !!fd.get("leave");
+            editingPlaceId = null;
+            saveState(); render();
+          });
+        }
+      }
+      if (view === "chat") {
+        var cf = $("#chat-form");
+        if (cf) cf.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var sender = state.members.find(function (x) { return x.id === chatAsId; }) || me();
+          var text = String(new FormData(cf).get("text") || "").trim();
+          if (!text || !sender) return;
+          addMessage(sender.id, sender.name, text, "text");
+          saveState(); render();
+        });
+      }
+      if (view === "settings") {
+        var bindToggle = function (id, key) {
+          var el = document.getElementById(id);
+          if (el) el.addEventListener("change", function () { var patch = {}; patch[key] = el.checked; saveSettingsPatch(patch); setNotice("Settings saved ✓ — everything is editable, nothing locked."); render(); });
+        };
+        bindToggle("set-devnotif", "deviceNotifications");
+        bindToggle("set-notifarr", "notifyArrivals");
+        bindToggle("set-notifchat", "notifyChat");
+        var crashEl = document.getElementById("set-crashon");
+        if (crashEl) crashEl.addEventListener("change", function () {
+          var on = crashEl.checked;
+          if (on) {
+            var dme = window.DeviceMotionEvent;
+            if (dme && typeof dme.requestPermission === "function") { try { dme.requestPermission(); } catch (e) {} }
+          }
+          saveSettingsPatch({ crashDetection: on });
+          setNotice("Settings saved ✓ — everything is editable, nothing locked.");
+          render();
+        });
+        var cs = document.getElementById("set-crashsecs");
+        if (cs) cs.addEventListener("change", function () { saveSettingsPatch({ crashCountdownSeconds: Math.min(300, Math.max(15, Number(cs.value) || 60)) }); render(); });
+        var sm = document.getElementById("set-safetymins");
+        if (sm) sm.addEventListener("change", function () { saveSettingsPatch({ safetyCheckMinutes: Math.min(240, Math.max(5, Number(sm.value) || 30)) }); render(); });
+        var sf = $("#settings-form");
+        if (sf) sf.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var fd = new FormData(sf);
+          saveSettingsPatch({ circleName: String(fd.get("circleName") || "").trim() || "My Family", historyDays: Number(fd.get("historyDays")) || 30, lowBatteryThreshold: Number(fd.get("lowBatteryThreshold")) || 20, sharePrecision: String(fd.get("sharePrecision") || "exact") });
+          setNotice("Settings saved ✓ — everything is editable, nothing locked.");
+          render();
+        });
+      }
+      if (view === "design") {
+        var ap = $("#accent-picker");
+        if (ap) ap.addEventListener("input", function () { updateDesign({ accent: ap.value }); });
+        var bf = $("#backdrop-file");
+        if (bf) bf.addEventListener("change", function () {
+          var f = bf.files && bf.files[0]; if (!f) return;
+          fileToDataUrl(f, 1280, 0.82, function (dataUrl) { updateDesign({ backdrop: dataUrl }); setNotice("Backdrop saved on this device ✓ — use the strength slider so text stays easy to read."); render(); }, function () { var e2 = $("#bd-err"); if (e2) { e2.style.display = "block"; e2.textContent = "Couldn't use that picture on this device — try a different photo or artwork."; } });
+        });
+        var bs = $("#backdrop-strength");
+        if (bs) bs.addEventListener("input", function () { updateDesign({ backdropStrength: Number(bs.value) }); var lbl = bs.closest("label"); if (lbl) { var sp = lbl.querySelector(".field-label"); if (sp) sp.textContent = "Backdrop strength: " + bs.value + "% — lower keeps text easier to read"; } });
+        var mf = $("#mixer-file");
+        if (mf) mf.addEventListener("change", function () {
+          var f = mf.files && mf.files[0]; if (!f) return;
+          if (design.mixerImages.length >= 4) return;
+          fileToDataUrl(f, 512, 0.85, function (dataUrl) { updateDesign({ mixerImages: design.mixerImages.concat([dataUrl]), mixSamples: [], selectedMixIndex: null }); setNotice("Picture added to your Logo Mixer on this device ✓"); render(); }, function () { var e2 = $("#mix-err"); if (e2) { e2.style.display = "block"; e2.textContent = "Couldn't read that picture — try a JPG or PNG photo."; } });
+        });
+        var anim = $("#design-animate");
+        if (anim) anim.addEventListener("change", function () { updateDesign({ animateLogo: anim.checked }); renderHeader(); });
+        var con = $("#design-contrast");
+        if (con) con.addEventListener("change", function () { updateDesign({ highContrast: con.checked }); render(); });
+      }
+      if (view === "draw") bindDraw();
+    }
+    function handleAct(act, idStr, el) {
+      var id = idStr != null && idStr !== "" && !isNaN(Number(idStr)) ? Number(idStr) : idStr;
+      var member = typeof id === "number" ? state.members.find(function (x) { return x.id === id; }) : null;
+      switch (act) {
+        case "select-member": selectedMemberId = selectedMemberId === id ? null : id; render(); break;
+        case "share-loc": case "update-loc": if (member) shareMyLocation(member, "gps"); break;
+        case "checkin": if (member) shareMyLocation(member, "checkin", ""); break;
+        case "checkin-main": if (member) shareMyLocation(member, "checkin", "Checked in"); break;
+        case "sos": if (member) askConfirm("Send SOS for " + member.name + "? Everyone in the circle will get an urgent alert.", function () { sendSOS(member, "sos", ""); setNotice("🚨 Alert sent to your circle"); render(); }); break;
+        case "start-safety": if (member) startSafetyCheck(member); break;
+        case "manual-open": manualForId = id; render(); break;
+        case "manual-cancel": manualForId = null; render(); break;
+        case "edit-member": editingMemberId = id; render(); break;
+        case "edit-cancel": editingMemberId = null; render(); break;
+        case "toggle-sharing": if (member) { member.sharingEnabled = !member.sharingEnabled; saveState(); render(); } break;
+        case "delete-member": if (member) askConfirm("Remove " + member.name + " from the circle? Their history will be deleted.", function () {
+          state.members = state.members.filter(function (x) { return x.id !== id; });
+          state.pings = state.pings.filter(function (x) { return x.memberId !== id; });
+          saveState(); render();
+        }); break;
+        case "edit-place": editingPlaceId = id; render(); break;
+        case "edit-place-cancel": editingPlaceId = null; render(); break;
+        case "delete-place": { var p = state.places.find(function (x) { return x.id === id; }); if (p) askConfirm("Delete place " + p.name + "?", function () { state.places = state.places.filter(function (x) { return x.id !== id; }); saveState(); render(); }); break; }
+        case "place-use-member": if (member && member.lastLat != null) { var f = $("#add-place-form"); if (f) { f.querySelector('[name="lat"]').value = member.lastLat.toFixed(6); f.querySelector('[name="lng"]').value = member.lastLng.toFixed(6); var ad = f.querySelector('[name="address"]'); if (ad && !ad.value) ad.value = member.lastAddress || ""; } } break;
+        case "hist-filter": historyFilter = idStr; render(); break;
+        case "clear-history": askConfirm(historyFilter === "all" ? "Clear ALL location history?" : "Clear history for this person?", function () {
+          if (historyFilter === "all") state.pings = [];
+          else state.pings = state.pings.filter(function (x) { return x.memberId !== Number(historyFilter); });
+          saveState(); render();
+        }); break;
+        case "mark-read": state.alerts.forEach(function (a) { a.isRead = true; }); saveState(); render(); break;
+        case "delete-alert": state.alerts = state.alerts.filter(function (a) { return a.id !== id; }); saveState(); render(); break;
+        case "chat-as": chatAsId = id; render(); break;
+        case "chat-quick": { var sender = state.members.find(function (x) { return x.id === chatAsId; }) || me(); if (sender) { addMessage(sender.id, sender.name, el.getAttribute("data-text"), "quick"); saveState(); render(); } break; }
+        case "delete-msg": state.messages = state.messages.filter(function (x) { return x.id !== id; }); saveState(); render(); break;
+        case "guide-reset": guideDone = []; try { localStorage.removeItem(GUIDE_KEY); } catch (e) {} render(); break;
+        case "test-crash": { var mm = me(); if (mm) { crashPrompt = { memberId: mm.id, secondsLeft: Math.min(state.settings.crashCountdownSeconds, view === "guide" ? 15 : state.settings.crashCountdownSeconds) }; renderOverlay(); if (view !== "map" && view !== "guide") go("map"); } else setNotice("Add yourself in People first, then come back to test the crash countdown."); break; }
+        case "enable-notif": enableNotifications(); break;
+        case "test-notif": try { new Notification("Family Tracker", { body: "Test notification — this is what alerts look like on your device." }); } catch (e) {} break;
+        case "set-theme": saveSettingsPatch({ themeMode: idStr }); setNotice(idStr === "system" ? "Appearance: follows your device (system)." : idStr === "light" ? "Appearance: light mode." : "Appearance: dark mode."); render(); break;
+        case "design-preset": updateDesign({ preset: idStr }); render(); break;
+        case "design-accent": updateDesign({ accent: idStr }); render(); break;
+        case "design-accent-reset": updateDesign({ accent: null }); render(); break;
+        case "design-logo": updateDesign({ logo: idStr }); render(); break;
+        case "design-textsize": updateDesign({ textSize: idStr }); render(); break;
+        case "design-reset": askConfirm("Reset the design on this device back to the defaults? (Classic style, the Example 8 logo, no backdrop photo, standard text size, high contrast off.)", function () { design = Object.assign({}, DEFAULT_DESIGN); saveDesign(); applyDesign(); setNotice("Design reset to the defaults on this device ✓"); render(); }); break;
+        case "backdrop-remove": updateDesign({ backdrop: null }); setNotice("Backdrop removed on this device."); render(); break;
+        case "mixer-remove": { var next = design.mixerImages.filter(function (_, i) { return i !== id; }); var patch = { mixerImages: next, mixSamples: [], selectedMixIndex: null }; if (next.length < 2) patch.animateLogo = false; updateDesign(patch); setNotice("Picture removed from your Logo Mixer on this device."); render(); break; }
+        case "mixer-make": makeMixSamples(); break;
+        case "mixer-select": updateDesign({ selectedMixIndex: id }); render(); break;
+        case "mixer-use": { var sample = design.mixSamples[design.selectedMixIndex]; if (sample) { updateDesign({ customMix: sample, logo: MY_MIX_ID }); setNotice("My Mix is now your logo on this device ✓ — it shows at the top of the app and as the tab icon."); render(); } break; }
+        case "mixer-save": { var src = (design.selectedMixIndex != null ? design.mixSamples[design.selectedMixIndex] : null) || design.customMix; if (src) { loadImgEl(src).then(function (img) { var c = document.createElement("canvas"); c.width = img.width; c.height = img.height; var cx = c.getContext("2d"); cx.drawImage(img, 0, 0); var a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = "my-family-tracker-logo.png"; document.body.appendChild(a); a.click(); a.remove(); setNotice("Your logo picture was saved as a PNG ✓"); }).catch(function () { setNotice("Couldn't save that picture on this device — try again."); }); } break; }
+        case "draw-padmode": drawState.padMode = idStr === "dark" ? "dark" : "light"; saveDrawState(); render(); break;
+        case "draw-tool": drawTool = idStr; render(); break;
+        case "draw-color": drawColor = idStr; if (drawTool === "eraser") drawTool = "pen"; render(); break;
+        case "draw-expand": drawExpanded = !drawExpanded; document.body.style.overflow = drawExpanded ? "hidden" : ""; render(); break;
+        case "draw-undo": if (drawState.strokes.length) { drawRedo.push(drawState.strokes.pop()); saveDrawState(); render(); } break;
+        case "draw-redo": if (drawRedo.length) { drawState.strokes.push(drawRedo.pop()); saveDrawState(); render(); } break;
+        case "draw-clear": askConfirm("Clear the whole drawing? This can't be undone.", function () { drawState.strokes = []; drawRedo = []; saveDrawState(); render(); }); break;
+        case "draw-save": { var c2 = drawRenderExport(1080); var a2 = document.createElement("a"); a2.href = c2.toDataURL("image/png"); a2.download = "my-drawing.png"; document.body.appendChild(a2); a2.click(); a2.remove(); setNotice("Your drawing was saved as a PNG ✓"); break; }
+        case "draw-backdrop": { var c3 = drawRenderExport(1024); updateDesign({ backdrop: c3.toDataURL("image/jpeg", 0.85) }); setNotice("Your drawing is now the app backdrop ✓ — adjust its strength on the Design page."); break; }
+      }
+    }
+
+    // ---------- Header buttons & theme watching ----------
+    $("#btn-theme").addEventListener("click", function () {
+      var next = state.settings.themeMode === "system" ? "light" : state.settings.themeMode === "light" ? "dark" : "system";
+      saveSettingsPatch({ themeMode: next });
+      setNotice(next === "system" ? "Appearance: follows your device (system)." : next === "light" ? "Appearance: light mode." : "Appearance: dark mode.");
+      render();
+    });
+    $("#btn-share-top").addEventListener("click", function () { go("share"); });
+    $("#btn-guide-top").addEventListener("click", function () { go("guide"); });
+    $("#btn-history-top").addEventListener("click", function () { go("history"); });
+    $("#btn-settings-top").addEventListener("click", function () { go("settings"); });
+    try {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      mq.addEventListener("change", function () { applyDesign(); if (view === "map") render(); });
+    } catch (e) {}
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (mapExpanded) { mapExpanded = false; document.body.style.overflow = ""; render(); }
+        if (drawExpanded) { drawExpanded = false; document.body.style.overflow = ""; render(); }
+      }
+    });
+    window.addEventListener("resize", function () { if (view === "draw") drawFit(); });
+
+    // ---------- Init ----------
+    applyDesign();
+    render();
+</script>
+  </body>
+</html>
