@@ -1,0 +1,7 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.199
+The Expand button makes the map fill the whole screen.
+
+00:00:04.199 --> 00:00:10.044
+If the drawn map can't load, the app shows the same spots in its Map list instead.

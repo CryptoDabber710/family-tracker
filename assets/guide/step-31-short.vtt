@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:06.989
+A hard impact now starts a 20-second watch: the countdown starts only if the phone goes still.
+
+00:00:06.989 --> 00:00:14.404
+Unlocking cancels it; normal movement gets it ignored — and every decision is written in the Event Log in
+
+00:00:14.404 --> 00:00:15.251
+plain words.
+
+00:00:15.251 --> 00:00:19.065
+The Crash confirmation switch restores instant firing.

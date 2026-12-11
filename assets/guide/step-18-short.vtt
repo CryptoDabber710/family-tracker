@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.811
+The Guide's test button starts the crash countdown safely.
+
+00:00:04.811 --> 00:00:08.119
+Tap I'm OK to cancel it — no alert is sent.
+
+00:00:08.119 --> 00:00:14.426
+Let it run out, and a crash alert with your location goes to the circle by itself.
+
+00:00:14.426 --> 00:00:17.811
+It is a backup, never a replacement for 911.
