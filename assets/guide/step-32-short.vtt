@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:05.110
+On Android, the safety service keeps running when the app is closed.
+
+00:00:05.110 --> 00:00:10.290
+A crash, a fall, a shake, or the screen-button pattern starts a countdown.
+
+00:00:10.290 --> 00:00:16.031
+If nobody answers, an SOS text with your location goes to your emergency contacts.
+
+00:00:16.031 --> 00:00:21.631
+It is not a replacement for 911, and it has not been tested on a real phone yet.
