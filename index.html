@@ -65,9 +65,19 @@
       .badge { position: absolute; top: 4px; right: 6px; background: #DC2626; color: #fff; font-size: 10px; font-weight: 800; border-radius: 999px; min-width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
       .swatch { width: 40px; height: 40px; border-radius: 999px; border: 4px solid transparent; padding: 0; }
       .chip { border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; font-size: 14px; padding: 8px 14px; }
-      .otp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 10px 12px; margin: 0 0 16px; }
-      .otp-label { font-size: 13px; font-weight: 800; color: var(--dim); white-space: nowrap; flex: 0 0 auto; }
-      .otp-chip { flex: 0 0 auto; white-space: nowrap; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 13px; padding: 7px 12px; }
+      .otp { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; margin: 0 0 16px; overflow: hidden; }
+      .otp-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; background: none; border: none; color: var(--text); font-weight: 800; font-size: 14px; text-align: left; padding: 13px 14px; min-height: 48px; }
+      .otp-btn-label { flex: 1 1 auto; min-width: 0; }
+      .otp-btn-meta { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+      .otp-count { font-size: 13px; font-weight: 700; color: var(--dim); white-space: nowrap; }
+      .otp-chev { display: inline-block; font-size: 13px; color: var(--dim); transition: transform 160ms ease; }
+      .otp-btn[aria-expanded="true"] .otp-chev { transform: rotate(180deg); }
+      @media (prefers-reduced-motion: reduce) { .otp-chev { transition: none; } }
+      .otp-list { border-top: 1px solid var(--border); }
+      .otp-list[hidden] { display: none; }
+      .otp-row { display: block; width: 100%; background: var(--surface); border: none; border-top: 1px solid var(--border); color: var(--text); font-weight: 600; font-size: 14px; text-align: left; padding: 12px 14px; min-height: 44px; }
+      .otp-row:first-child { border-top: none; }
+      .otp-row:active, .otp-row:hover { background: var(--surface-2); }
       .jump-target { scroll-margin-top: 120px; }
       video.guide-vid { width: 100%; border-radius: 16px; display: block; background: #000; aspect-ratio: 720 / 1280; }
       video::cue { background: rgba(0,0,0,.82); color: #fff; font-family: inherit; }
@@ -448,7 +458,11 @@
     function go(v) { view = v; if (v !== "map") mapExpanded = false; render(); window.scrollTo(0, 0); }
     // ---------- "On this page" jump bars (long pages only) ----------
     function otpBar(items) {
-      return '<nav class="otp" aria-label="On this page"><span class="otp-label">On this page</span>' + items.map(function (it) { return '<button type="button" class="otp-chip" data-jump="' + it[1] + '">' + esc(it[0]) + "</button>"; }).join("") + "</nav>";
+      var count = items.length + (items.length === 1 ? " section" : " sections");
+      return '<nav class="otp" aria-label="On this page">' +
+        '<button type="button" class="otp-btn" aria-expanded="false"><span class="otp-btn-label">On this page — jump to a section</span><span class="otp-btn-meta"><span class="otp-count">' + count + '</span><span class="otp-chev" aria-hidden="true">▾</span></span></button>' +
+        '<div class="otp-list" hidden>' + items.map(function (it) { return '<button type="button" class="otp-row" data-jump="' + it[1] + '">' + esc(it[0]) + "</button>"; }).join("") + "</div>" +
+      "</nav>";
     }
     function jumpToSection(id) {
       var el = document.getElementById(id);
@@ -1455,7 +1469,33 @@
       if (range) range.addEventListener("input", function () { var out = form.querySelector(".radius-out"); if (out) out.textContent = range.value; });
     }
     function bindView() {
-      $$("[data-jump]").forEach(function (el) { el.addEventListener("click", function () { jumpToSection(el.getAttribute("data-jump")); }); });
+      $$(".otp-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var nav = btn.closest(".otp");
+          var list = nav ? nav.querySelector(".otp-list") : null;
+          if (!list) return;
+          var open = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", open ? "false" : "true");
+          list.hidden = open;
+        });
+      });
+      $$("[data-jump]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          var id = el.getAttribute("data-jump");
+          // Collapse the section list FIRST, then scroll only after the close
+          // has taken effect, so the target position is computed in the
+          // post-collapse layout (scrolling while the list is still open
+          // lands too low once the list's height disappears).
+          var nav = el.closest(".otp");
+          if (nav) {
+            var btn = nav.querySelector(".otp-btn");
+            var list = nav.querySelector(".otp-list");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+            if (list) list.hidden = true;
+          }
+          requestAnimationFrame(function () { setTimeout(function () { jumpToSection(id); }, 0); });
+        });
+      });
       // Delegated actions
       $$("[data-act]").forEach(function (el) {
         if (el.getAttribute("data-act") === "guide-tick") return; // handled with change below
