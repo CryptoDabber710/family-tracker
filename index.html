@@ -92,6 +92,16 @@
       .overlay-bg { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; }
       .kbd-link { word-break: break-all; }
       .share-link-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; font-size: 14px; }
+      .easy-tiles { display: flex; flex-direction: column; gap: 12px; }
+      .easy-tile { display: flex; flex-direction: column; justify-content: center; gap: 4px; width: 100%; min-height: 84px; padding: 16px 18px; text-align: left; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 20px; cursor: pointer; }
+      .easy-tile-title { font-size: 21px; font-weight: 800; line-height: 1.2; overflow-wrap: break-word; word-break: normal; }
+      .easy-tile-sub { font-size: 15px; line-height: 1.35; color: var(--dim); overflow-wrap: break-word; word-break: normal; }
+      .easy-tile-full { border-color: var(--accent); border-width: 2px; }
+      .easy-switch-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .easy-switch-btn { min-height: 48px; min-width: 96px; padding: 10px 18px; border-radius: 999px; border: 2px solid var(--border); background: var(--surface); color: var(--text); font-weight: 800; font-size: 15px; flex-shrink: 0; }
+      .easy-switch-btn[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-soft-text); }
+      .easy-nav-btn { flex: 1; min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; background: none; border: none; font-size: 17px; font-weight: 700; color: var(--dim); padding: 10px 8px; }
+      .easy-nav-btn[aria-current="page"] { color: var(--accent); }
       .hdr-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 768px; margin: 0 auto; }
       .hdr-title { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 auto; }
       .hdr-btns { display: flex; gap: 8px; flex-shrink: 0; }
@@ -402,8 +412,52 @@
       } catch (e) {}
     }
 
+    // ---------- Easy view (navigation layer over the same pages & data) ----------
+    function isEasyView() { try { return localStorage.getItem("family-tracker-easy-view") === "on"; } catch (e) { return false; } }
+    function setEasyViewStored(on) { try { localStorage.setItem("family-tracker-easy-view", on ? "on" : "off"); } catch (e) {} }
+    function isEasyNoticeSeen() { try { return localStorage.getItem("family-tracker-easy-notice-seen") === "1"; } catch (e) { return false; } }
+    function markEasyNoticeSeen() { try { localStorage.setItem("family-tracker-easy-notice-seen", "1"); } catch (e) {} }
+    function turnEasyOn() { setEasyViewStored(true); view = "easy-home"; render(); window.scrollTo(0, 0); }
+    function turnEasyOff() { setEasyViewStored(false); view = "map"; render(); window.scrollTo(0, 0); }
+    function goMapSafety() { view = "map"; mapExpanded = false; render(); window.scrollTo(0, 0); requestAnimationFrame(function () { setTimeout(function () { jumpToSection("map-safety"); }, 60); }); }
+    function easySwitchHTML() {
+      var on = isEasyView();
+      return '<div class="easy-switch-card"><span style="font-weight:700;font-size:15px;flex:1;min-width:180px;">Easy view — bigger buttons and plain words</span><button type="button" class="easy-switch-btn" data-act="easy-toggle" role="switch" aria-checked="' + on + '" aria-label="Easy view">' + (on ? "On" : "Off") + '</button></div>';
+    }
+    function easyNoticeHTML() {
+      if (isEasyView() || isEasyNoticeSeen()) return "";
+      return '<section class="card" style="padding:16px;margin-bottom:16px;" aria-label="Easy view note"><p style="font-size:15px;line-height:1.5;margin:0 0 12px;">There\'s a simpler way to use this app — Easy view, with bigger buttons and plain words. You can turn it on or off any time.</p><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-accent" style="padding:12px 18px;font-size:15px;" data-act="easy-try">Try Easy view</button><button type="button" class="btn-ghost" style="padding:12px 18px;font-size:15px;" data-act="easy-notnow">Not now</button></div></section>';
+    }
+    function easyTileHTML(title, sub, dest) {
+      var full = dest === "easy-off";
+      return '<button type="button" class="easy-tile' + (full ? " easy-tile-full" : "") + '" data-act="easy-go" data-id="' + dest + '"><span class="easy-tile-title">' + esc(title) + '</span><span class="easy-tile-sub">' + esc(sub) + '</span></button>';
+    }
+    function EasyHomeView() {
+      return '<div><h2 class="outfit" style="font-size:24px;font-weight:800;margin:4px 0 16px;">What do you want to do?</h2><div class="easy-tiles">' +
+        easyTileHTML("See where everyone is", "The map with everyone on it", "map") +
+        easyTileHTML("Family", "The people in your circle", "people") +
+        easyTileHTML("Places", "Saved places and arrival alerts", "places") +
+        easyTileHTML("Safety", "Crash help, check-ins and SOS", "safety") +
+        easyTileHTML("How to use it", "Step-by-step guide with videos", "guide") +
+        easyTileHTML("Settings", "Choices for this phone", "settings") +
+        easyTileHTML("More choices", "Design, drawing, history and more", "easy-more") +
+        easyTileHTML("Use the full view", "Go back to the full app", "easy-off") +
+      '</div></div>';
+    }
+    function EasyMoreView() {
+      return '<div><h2 class="outfit" style="font-size:24px;font-weight:800;margin:4px 0 16px;">More choices</h2><div class="easy-tiles">' +
+        easyTileHTML("Design", "Colours, logo and how it looks", "design") +
+        easyTileHTML("Draw", "Draw a picture", "draw") +
+        easyTileHTML("History", "Where everyone has been", "history") +
+        easyTileHTML("Alerts", "Arrivals, SOS and warnings", "alerts") +
+        easyTileHTML("Chat", "Messages for your family", "chat") +
+        easyTileHTML("Share", "Send this app to family", "share") +
+        easyTileHTML("Use the full view", "Go back to the full app", "easy-off") +
+      '</div></div>';
+    }
+
     // ---------- Navigation / rendering shell ----------
-    var view = "map";
+    var view = isEasyView() ? "easy-home" : "map";
     var notice = "";
     var pendingConfirm = null;
     var selectedMemberId = null;
@@ -448,6 +502,16 @@
     }
     var NAV = [["map", "Map", "🗺️"], ["people", "People", "👥"], ["places", "Places", "🏠"], ["alerts", "Alerts", "🔔"], ["chat", "Chat", "💬"], ["draw", "Draw", "✏️"], ["design", "Design", "🎨"]];
     function renderNav() {
+      var hdrBtns = document.querySelector(".hdr-btns");
+      if (hdrBtns) hdrBtns.style.display = isEasyView() ? "none" : "";
+      if (isEasyView()) {
+        var homeActive = view === "easy-home" || view === "easy-more";
+        $("#bottom-nav").innerHTML =
+          '<button type="button" class="easy-nav-btn" data-nav="easy-home" aria-label="Home"' + (homeActive ? ' aria-current="page"' : "") + '>🏠 Home</button>' +
+          '<button type="button" class="easy-nav-btn" data-nav="map" aria-label="Map"' + (view === "map" ? ' aria-current="page"' : "") + '>🗺️ Map</button>';
+        $$("#bottom-nav [data-nav]").forEach(function (b) { b.addEventListener("click", function () { go(b.getAttribute("data-nav")); }); });
+        return;
+      }
       var unread = unreadCount();
       $("#bottom-nav").innerHTML = NAV.map(function (n) {
         var active = view === n[0];
@@ -474,7 +538,9 @@
     function render() {
       renderHeader(); renderSafetyBanner();
       var el = $("#view");
-      if (view === "map") el.innerHTML = MapView();
+      if (view === "easy-home") el.innerHTML = EasyHomeView();
+      else if (view === "easy-more") el.innerHTML = EasyMoreView();
+      else if (view === "map") el.innerHTML = MapView();
       else if (view === "people") el.innerHTML = PeopleView();
       else if (view === "places") el.innerHTML = PlacesView();
       else if (view === "history") el.innerHTML = HistoryView();
@@ -758,7 +824,7 @@
       }
       var otpItems = [["Map", "map-main"], ["Safety", "map-safety"], ["Guide", "map-guide"], ["Share", "map-share"], ["Your circle", "map-circle"]];
       if (state.alerts.length) otpItems.push(["Recent alerts", "map-recent"]);
-      return otpBar(otpItems) +
+      return easyNoticeHTML() + '<section class="card" style="padding:14px 16px;margin-bottom:16px;" aria-label="Easy view switch">' + easySwitchHTML() + '</section>' + otpBar(otpItems) +
       '<section class="card jump-target" id="map-main" style="overflow:hidden;' + (mapExpanded ? "position:fixed;inset:0;z-index:40;overflow-y:auto;border-radius:0;padding-top:env(safe-area-inset-top);" : "") + '" aria-label="Family map">' +
         '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 12px 0;">' +
           '<h2 class="outfit" style="font-weight:700;font-size:15px;margin:0 auto 0 0;">🗺️ Map' + (mapExpanded ? " — expanded" : "") + "</h2>" +
@@ -1073,7 +1139,7 @@
       return '<div><h2 class="outfit" style="font-size:20px;font-weight:800;margin:4px 0;">Settings — all unlocked</h2>' +
         otpBar([["Appearance", "set-appearance"], ["Design", "set-design"], ["Share", "set-share"], ["Notifications", "set-notifications"], ["Safety", "set-safety"], ["Circle", "settings-form"], ["Sharing", "set-sharing"], ["What's included", "set-included"], ["Honest note", "set-honest"]]) +
         '<p class="dim" style="font-size:14px;margin:0 0 16px;">No premium tier, no locked features. Everything Life360 &amp; Google charge for or hide is right here, editable. Every change saves on this device the moment you make it — settings never reset themselves.</p>' +
-        '<section class="card jump-target" id="set-appearance" style="padding:16px;margin-bottom:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 4px;">🎨 Appearance</h3><p class="dim" style="font-size:13px;margin:0 0 12px;">Light, dark, or follow your device. The whole app — including the words you type — switches with it, so text is always readable. The 🌗 button at the top changes this too.</p><div style="display:flex;gap:8px;" role="radiogroup" aria-label="Theme">' + themeBtn("system", "🌗 System") + themeBtn("light", "☀️ Light") + themeBtn("dark", "🌙 Dark") + "</div></section>" +
+        '<section class="card jump-target" id="set-appearance" style="padding:16px;margin-bottom:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 4px;">🎨 Appearance</h3><p class="dim" style="font-size:13px;margin:0 0 12px;">Light, dark, or follow your device. The whole app — including the words you type — switches with it, so text is always readable. The 🌗 button at the top changes this too.</p><div style="display:flex;gap:8px;" role="radiogroup" aria-label="Theme">' + themeBtn("system", "🌗 System") + themeBtn("light", "☀️ Light") + themeBtn("dark", "🌙 Dark") + '</div><div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">' + easySwitchHTML() + "</div></section>" +
         '<section class="card jump-target" id="set-design" style="padding:16px;margin-bottom:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 4px;">🎨 Design — make it yours on this device</h3><p class="dim" style="font-size:13px;margin:0 0 12px;">The Design page restyles the whole app: ready-made colour styles, your own accent colour, a different app logo, your own photo as the backdrop, bigger text and high contrast. Everything there is saved <strong>on this device only</strong> — your design never changes anyone else\'s phone, so everyone in the circle can have their own look.</p><button class="btn-accent" style="padding:10px 16px;font-size:14px;" onclick="go(\'design\')">Open the Design page 🎨</button></section>' +
         '<section class="card jump-target" id="set-share" style="padding:16px;margin-bottom:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 4px;">🔗 Share this app</h3><p class="dim" style="font-size:13px;margin:0 0 12px;">Send Family Tracker to family with two permanent links that never expire: the Android app download (a plain file, no zip) and this web version for iPhone &amp; iPad.</p><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn-accent" style="padding:10px 16px;font-size:14px;" onclick="shareApp()">🔗 Share this app</button><button class="btn-ghost" style="padding:10px 16px;font-size:14px;" onclick="go(\'share\')">See both links</button></div></section>' +
         '<section class="card jump-target" id="set-notifications" style="padding:16px;margin-bottom:16px;"><h3 class="outfit" style="font-weight:700;margin:0 0 4px;">🔔 Device notifications</h3><p class="dim" style="font-size:13px;margin:0 0 12px;">Real pop-up notifications on this phone — not just inside the app. SOS, crash and missed check-in alerts always push through with vibration; arrivals and chat are your choice. Status: <strong>' + notifPermLabel() + '</strong>. They arrive while the app is open on this device; notifications with the app fully closed need the installed Android app.</p>' +
@@ -1681,6 +1747,18 @@
       var id = idStr != null && idStr !== "" && !isNaN(Number(idStr)) ? Number(idStr) : idStr;
       var member = typeof id === "number" ? state.members.find(function (x) { return x.id === id; }) : null;
       switch (act) {
+        case "easy-toggle": if (isEasyView()) turnEasyOff(); else turnEasyOn(); break;
+        case "easy-try": markEasyNoticeSeen(); turnEasyOn(); break;
+        case "easy-notnow": markEasyNoticeSeen(); render(); break;
+        case "easy-go": {
+          var dest = idStr;
+          if (dest === "easy-off") turnEasyOff();
+          else if (dest === "safety") goMapSafety();
+          else if (dest === "easy-more") go("easy-more");
+          else if (dest === "easy-home") go("easy-home");
+          else go(dest);
+          break;
+        }
         case "select-member": selectedMemberId = selectedMemberId === id ? null : id; render(); break;
         case "share-loc": case "update-loc": if (member) shareMyLocation(member, "gps"); break;
         case "checkin": if (member) shareMyLocation(member, "checkin", ""); break;
