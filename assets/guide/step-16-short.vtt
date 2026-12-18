@@ -1,10 +1,13 @@
 WEBVTT
 
-00:00:00.350 --> 00:00:08.057
-When a shared location reports a battery under the circle's low-battery line, an alert is created by itself.
+00:00:00.350 --> 00:00:04.442
+The Rotate button has three settings: off, with north up; compass,
 
-00:00:08.057 --> 00:00:13.266
-The Alerts page holds arrivals, departures, check-ins and battery alerts.
+00:00:04.442 --> 00:00:08.597
+where the map turns so the way your phone points is up; and screen,
 
-00:00:13.266 --> 00:00:15.478
-Mark all read clears the badge.
+00:00:08.597 --> 00:00:11.945
+where it turns with your phone's own rotation setting.
+
+00:00:11.945 --> 00:00:14.177
+Your choice is saved on your device.
