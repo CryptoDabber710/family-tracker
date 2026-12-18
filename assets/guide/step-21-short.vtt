@@ -1,7 +1,13 @@
 WEBVTT
 
-00:00:00.350 --> 00:00:05.356
-Expand makes the pad fill the screen — the drawing does not move or change.
+00:00:00.350 --> 00:00:04.826
+The Guide's test button starts the crash countdown safely.
 
-00:00:05.356 --> 00:00:12.030
-Use as backdrop puts the drawing behind the whole app, and Save picture keeps a copy in your photos.
+00:00:04.826 --> 00:00:08.145
+Tap I'm OK to cancel it — no alert is sent.
+
+00:00:08.145 --> 00:00:14.473
+Let it run out, and a crash alert with your location goes to the circle by itself.
+
+00:00:14.473 --> 00:00:17.869
+It is a backup, never a replacement for 911.

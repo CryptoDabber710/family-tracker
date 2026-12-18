@@ -1,7 +1,10 @@
 WEBVTT
 
-00:00:00.350 --> 00:00:07.105
-The Draw page has a pen, a marker, a highlighter and a real eraser, in any colour and thickness.
+00:00:00.350 --> 00:00:08.134
+When a shared location reports a battery under the circle's low-battery line, an alert is created by itself.
 
-00:00:07.105 --> 00:00:10.764
-Your drawing saves itself on the device as you draw.
+00:00:08.134 --> 00:00:13.395
+The Alerts page holds arrivals, departures, check-ins and battery alerts.
+
+00:00:13.395 --> 00:00:15.629
+Mark all read clears the badge.
