@@ -1,0 +1,829 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.687
+This is Family Tracker, version 1.
+
+00:00:02.687 --> 00:00:08.942
+19 — a free family safety app with a live map, saved places, arrival alerts, a circle chat,
+
+00:00:08.942 --> 00:00:11.210
+and automatic safety protections.
+
+00:00:11.210 --> 00:00:16.709
+It is completely free and unlocked: no account, no subscription, nothing hidden.
+
+00:00:16.709 --> 00:00:21.864
+This tour shows the whole finished system working end to end, fully set up,
+
+00:00:21.864 --> 00:00:25.644
+using sample people only — Sam, Jamie and Casey Sample.
+
+00:00:25.644 --> 00:00:28.325
+Every screen in this tour is version 1.
+
+00:00:28.325 --> 00:00:31.692
+19, and the app now stamps its version on screen,
+
+00:00:31.692 --> 00:00:36.229
+so the pictures and videos always show the version they belong to.
+
+00:00:36.229 --> 00:00:42.002
+One honest note before we start: in this recording studio the drawn map cannot load,
+
+00:00:42.002 --> 00:00:47.845
+so map screens show the app's own Map list — the same spots, listed instead of drawn.
+
+00:00:47.845 --> 00:00:51.144
+On a phone with internet, the drawn map appears.
+
+00:00:52.050 --> 00:00:54.180
+The app opens on the Map page.
+
+00:00:54.180 --> 00:01:01.280
+At the top is your circle — here it is the Sample Family, already set up with people, a saved place,
+
+00:01:01.280 --> 00:01:02.841
+and locations flowing.
+
+00:01:02.841 --> 00:01:07.527
+Under the circle's name sits the version stamp: Family Tracker v1.
+
+00:01:07.527 --> 00:01:07.740
+19.
+
+00:01:07.740 --> 00:01:15.053
+In the middle is the map; in this studio it shows the Map list, the same spots listed instead of drawn.
+
+00:01:15.053 --> 00:01:22.436
+Below are the big buttons: Share My Location, Check In, and SOS, then the Safety panel, and your people.
+
+00:01:22.436 --> 00:01:26.980
+New on this page since the last tour: a note offering Easy view,
+
+00:01:26.980 --> 00:01:30.885
+the simpler way to use the app — steps 4 and 5 show it.
+
+00:01:31.783 --> 00:01:32.395
+New in 1.
+
+00:01:32.395 --> 00:01:35.455
+19: the app stamps its own version on screen.
+
+00:01:35.455 --> 00:01:38.447
+In the web app, the words Family Tracker v1.
+
+00:01:38.447 --> 00:01:43.888
+19 sit under your circle's name in the header — and the header is on every page,
+
+00:01:43.888 --> 00:01:48.920
+so the stamp is on every page too: People, Design, the Guide, all of them.
+
+00:01:48.920 --> 00:01:50.484
+In the Android app, v1.
+
+00:01:50.484 --> 00:01:56.944
+19 sits at the top of every page, in the full-screen map's header, and on the countdown screen.
+
+00:01:56.944 --> 00:02:03.269
+Why it matters: the pictures and videos in this guide were filmed from the version they show,
+
+00:02:03.269 --> 00:02:08.913
+so you can always check that the guide in your hands matches the app in your hands.
+
+00:02:08.913 --> 00:02:10.885
+This whole tour is version 1.
+
+00:02:10.885 --> 00:02:13.741
+19, and the stamp proves it in every shot.
+
+00:02:14.650 --> 00:02:17.457
+Every part of the app has its own page.
+
+00:02:17.457 --> 00:02:25.373
+Along the bottom: Map, People, Places, Alerts — with a badge when something is unread — Chat, Draw and Design.
+
+00:02:25.373 --> 00:02:29.115
+At the top are the Guide, the History, and Settings.
+
+00:02:29.115 --> 00:02:33.505
+Nothing is buried in menus; one tap takes you straight there.
+
+00:02:34.417 --> 00:02:39.123
+New since the last tour: Easy view — a simpler way to use the whole app,
+
+00:02:39.123 --> 00:02:44.417
+with bigger buttons and plain words, made for anyone who finds the full app busy.
+
+00:02:44.417 --> 00:02:49.972
+The first time you open the app, a note on the Map page offers it: tap Try Easy view.
+
+00:02:49.972 --> 00:02:52.914
+There is also a switch right on the Map page,
+
+00:02:52.914 --> 00:02:58.012
+and another in Settings; in the Android app the switch lives on the Main Menu.
+
+00:02:58.012 --> 00:03:04.548
+Tapping Try lands you at the top of the Easy Home page — you never have to scroll up or hunt for it.
+
+00:03:04.548 --> 00:03:10.953
+Nothing is removed and nothing about your family changes: Easy view is the same pages and the same
+
+00:03:10.953 --> 00:03:14.286
+information, reached through bigger, plainer doors.
+
+00:03:15.217 --> 00:03:17.876
+Easy Home is one short list of big tiles,
+
+00:03:17.876 --> 00:03:24.165
+each with a plain name and a one-line explanation: See where everyone is, Family, Places, Safety,
+
+00:03:24.165 --> 00:03:25.981
+How to use it, and Settings.
+
+00:03:25.981 --> 00:03:30.196
+The bar at the bottom shrinks to just two buttons — Home and Map.
+
+00:03:30.196 --> 00:03:35.124
+Everything else is one tap deeper under More choices: Design, Draw, History,
+
+00:03:35.124 --> 00:03:38.431
+Alerts and Chat — not removed, just out of the way.
+
+00:03:38.431 --> 00:03:44.915
+And when you want the full app back, the Use the full view tile takes you straight to the top of it.
+
+00:03:44.915 --> 00:03:51.788
+Your choice is remembered on this device, and switching back and forth never touches anyone's information.
+
+00:03:52.717 --> 00:03:57.725
+On the Design page, the App logo section holds thirteen logo designs.
+
+00:03:57.725 --> 00:04:02.951
+Example 8 — white outline letters on a dark strip — is the standard one.
+
+00:04:02.951 --> 00:04:07.959
+Tap any design and the logo at the top of the app changes right away.
+
+00:04:07.959 --> 00:04:14.927
+The choice is saved on this device only, so each phone in the family can carry a different logo.
+
+00:04:15.850 --> 00:04:20.696
+The Logo Mixer: add two to four of your own pictures, tap Make samples,
+
+00:04:20.696 --> 00:04:27.794
+and the mixer builds six different logos from them — a side-by-side split, a four-picture grid, a blend,
+
+00:04:27.794 --> 00:04:31.206
+a circle inset, a map-pin shape, and a framed one.
+
+00:04:31.206 --> 00:04:36.462
+Tap the one you like, then Use as my logo, and it joins the picker as My Mix.
+
+00:04:36.462 --> 00:04:43.355
+You can also save the picture as a PNG, and turn on Animate my logo so the logo at the top of the app
+
+00:04:43.355 --> 00:04:45.744
+gently fades through your pictures.
+
+00:04:45.744 --> 00:04:50.726
+Everything happens on this device — the pictures are never sent anywhere.
+
+00:04:51.650 --> 00:04:57.132
+The Design Studio's ready-made styles — Classic, Midnight, Warm Amber, Forest,
+
+00:04:57.132 --> 00:05:02.685
+Sunset and Mono — each recolour the whole app at once, in light and dark alike.
+
+00:05:02.685 --> 00:05:07.254
+Watch the whole app go dark with Midnight, then warm with Forest.
+
+00:05:07.254 --> 00:05:12.385
+It only changes the app on your own phone; nobody else's look is touched.
+
+00:05:13.283 --> 00:05:18.057
+The accent colour drives the buttons, highlights and the selected tab.
+
+00:05:18.057 --> 00:05:22.695
+Tap a swatch — here is the purple — and the app recolours instantly.
+
+00:05:22.695 --> 00:05:26.514
+Or open the rainbow picker and choose any colour at all.
+
+00:05:26.514 --> 00:05:31.220
+If you change your mind, one tap goes back to the style's own accent.
+
+00:05:32.150 --> 00:05:36.158
+Your own photo can sit behind the whole app as a backdrop.
+
+00:05:36.158 --> 00:05:43.275
+Pick a photo, and it appears behind the cards; the strength slider keeps it faint enough that the words
+
+00:05:43.275 --> 00:05:44.518
+stay easy to read.
+
+00:05:44.518 --> 00:05:49.217
+The photo is stored on this device only, and removing it is one tap.
+
+00:05:50.150 --> 00:05:53.758
+Text size goes up to Extra large, scaling the whole app,
+
+00:05:53.758 --> 00:05:58.074
+and high contrast makes words and outlines stronger in every style.
+
+00:05:58.074 --> 00:06:04.838
+And if a look ever goes wrong, Reset design to defaults puts the standard look back — the app asks first,
+
+00:06:04.838 --> 00:06:10.572
+and the reset clears the backdrop and the mixer too, back to the standard Example 8 look.
+
+00:06:11.483 --> 00:06:13.534
+The circle can grow any time.
+
+00:06:13.534 --> 00:06:20.535
+On the People page, type a name, how they fit in the family, and a phone number, pick a pin colour,
+
+00:06:20.535 --> 00:06:22.091
+and tap Add to circle.
+
+00:06:22.091 --> 00:06:24.778
+Here Casey Sample joins Sam and Jamie.
+
+00:06:24.778 --> 00:06:30.860
+Everyone in the circle can be edited, paused, or removed later — nothing is locked in.
+
+00:06:31.783 --> 00:06:38.143
+On the Map page, Share My Location updates Sam's pin with the time — the phone's own location,
+
+00:06:38.143 --> 00:06:39.834
+shared only when he taps.
+
+00:06:39.834 --> 00:06:45.585
+Check In says he has arrived somewhere: it lands in the history and creates an alert,
+
+00:06:45.585 --> 00:06:47.682
+so everyone can see he is fine.
+
+00:06:47.682 --> 00:06:54.515
+Locations always come from a person's own device — there is no hidden background tracking on the web.
+
+00:06:55.416 --> 00:06:57.866
+Places are saved spots with a size.
+
+00:06:57.866 --> 00:07:00.877
+Here Work is added with a 200-metre radius,
+
+00:07:00.877 --> 00:07:07.108
+using typed coordinates — you can also use your own location or a person's last location.
+
+00:07:07.108 --> 00:07:12.639
+Now watch what happens by itself: when Jamie's next location lands inside Work,
+
+00:07:12.639 --> 00:07:19.990
+the app creates a Jamie arrived at Work alert, and a Jamie left Home alert, with no one tapping anything.
+
+00:07:19.990 --> 00:07:23.141
+That is the Places system working on its own.
+
+00:07:24.049 --> 00:07:30.068
+The Expand button makes the map fill the whole screen — handy for a proper look around.
+
+00:07:30.068 --> 00:07:34.565
+Close, or the Escape key, puts everything back exactly as it was.
+
+00:07:34.565 --> 00:07:41.069
+If the drawn map can't load on a device, the app shows the same spots in its Map list instead,
+
+00:07:41.069 --> 00:07:42.729
+like here in the studio.
+
+00:07:43.649 --> 00:07:46.113
+The Rotate button has three settings.
+
+00:07:46.113 --> 00:07:47.379
+Off keeps north up.
+
+00:07:47.379 --> 00:07:51.176
+Compass turns the map so the way your phone points is up.
+
+00:07:51.176 --> 00:07:57.570
+Screen turns the map with your phone's own rotation — and if your phone's auto-rotate is locked,
+
+00:07:57.570 --> 00:08:01.367
+the map stays put, following your device setting exactly.
+
+00:08:01.367 --> 00:08:03.765
+Your choice is saved on this device.
+
+00:08:03.765 --> 00:08:07.162
+In this studio the compass sensor can't be granted,
+
+00:08:07.162 --> 00:08:12.024
+so the app says so honestly and the modes step through without a heading.
+
+00:08:12.949 --> 00:08:17.507
+Chat is the circle's own message page — no separate app needed.
+
+00:08:17.507 --> 00:08:23.513
+Type a message and tap Send, or use a quick message like I'm safe or I'm on my way.
+
+00:08:23.513 --> 00:08:30.097
+SOS and safety messages appear here too, so the whole story of an incident is in one place.
+
+00:08:31.016 --> 00:08:37.743
+History lists every location ping — shares, check-ins and manual updates — newest first, with the time,
+
+00:08:37.743 --> 00:08:39.506
+the place, and the battery.
+
+00:08:39.506 --> 00:08:46.364
+You can filter it to one person, and you control it: clear one person's history, or everything, any time.
+
+00:08:47.283 --> 00:08:54.279
+The Alerts page holds everything the app noticed: arrivals, departures, check-ins, and battery alerts.
+
+00:08:54.279 --> 00:09:01.481
+Watch: Jamie's location is updated with her battery at twelve percent — under the circle's twenty-percent
+
+00:09:01.481 --> 00:09:05.391
+line — and a Jamie's battery is low alert creates itself.
+
+00:09:05.391 --> 00:09:07.517
+Mark all read clears the badge.
+
+00:09:07.517 --> 00:09:13.347
+Alerts also pop up as real device notifications when those are turned on in Settings.
+
+00:09:14.250 --> 00:09:19.584
+Before a risky trip, start a safety check-in from the Map page's Safety panel.
+
+00:09:19.584 --> 00:09:22.525
+A banner counts down at the top of the app.
+
+00:09:22.525 --> 00:09:25.945
+Tap I'm OK when you arrive and it cancels quietly.
+
+00:09:25.945 --> 00:09:31.690
+Here the wait is shortened for filming — and when the timer runs out with no answer,
+
+00:09:31.690 --> 00:09:37.503
+the app alerts the whole circle by itself: a no-response alert and a message in chat.
+
+00:09:37.503 --> 00:09:40.512
+On the web, this runs while the app is open.
+
+00:09:41.417 --> 00:09:48.833
+The Guide's test button starts the crash countdown safely — the same countdown a real hard impact would
+
+00:09:48.833 --> 00:09:50.848
+start while the app is open.
+
+00:09:50.848 --> 00:09:54.448
+The first time, I tap I'm OK and no alert is sent.
+
+00:09:54.448 --> 00:09:58.480
+The second time, nobody answers: the countdown runs out,
+
+00:09:58.480 --> 00:10:03.304
+and a crash alert with Sam's location goes to the circle by itself.
+
+00:10:03.304 --> 00:10:10.791
+In the Android app, the countdown screen itself is built to be stopped with cold or dirty hands — it has
+
+00:10:10.791 --> 00:10:13.671
+four easy stops, and step 36 shows them.
+
+00:10:13.671 --> 00:10:16.839
+It is a backup, never a replacement for 911.
+
+00:10:17.750 --> 00:10:22.447
+The Draw page is a finger-drawing pad: a pen, a marker, a highlighter,
+
+00:10:22.447 --> 00:10:26.942
+and a real eraser that truly rubs out, in any colour and thickness.
+
+00:10:26.942 --> 00:10:31.102
+Here is a quick house with the pen, and a sun with the marker.
+
+00:10:31.102 --> 00:10:36.872
+The drawing saves itself on this device as you draw — leaving the page never loses it.
+
+00:10:37.783 --> 00:10:42.474
+The pad has its own Light and Dark choice, at the top of the Draw page.
+
+00:10:42.474 --> 00:10:47.100
+Watch closely — flipping the pad to Dark changes only the pad surface.
+
+00:10:47.100 --> 00:10:53.906
+The app itself stays in its light theme, and the drawing does not change at all: the strokes are stored
+
+00:10:53.906 --> 00:11:00.381
+separately from the pad colour, so flipping just re-renders the same drawing on the other surface.
+
+00:11:00.381 --> 00:11:03.685
+Saved pictures use the pad colour you have picked.
+
+00:11:04.583 --> 00:11:09.070
+Expand makes the pad fill the screen — the drawing does not move or change,
+
+00:11:09.070 --> 00:11:12.361
+and turning the phone redraws it scaled, never shifted.
+
+00:11:12.361 --> 00:11:15.592
+Use as backdrop puts the drawing behind the whole app,
+
+00:11:15.592 --> 00:11:21.755
+and Save picture keeps a real PNG copy in your downloads — the download really happens in this filming,
+
+00:11:21.755 --> 00:11:26.003
+and the picture is wearing the dark pad colour picked in the last step.
+
+00:11:26.916 --> 00:11:33.146
+The Guide page walks through everything with pictures and tick boxes — your ticks are saved on this
+
+00:11:33.146 --> 00:11:38.684
+device — and the demo videos live here too, including this new set once it is published.
+
+00:11:38.684 --> 00:11:43.718
+The Guide now opens by naming its version — this guide is for Family Tracker v1.
+
+00:11:43.718 --> 00:11:50.137
+19 — and its What's new section covers everything the recent versions added: the Main Menu, Easy view,
+
+00:11:50.137 --> 00:11:55.109
+the easy countdown stops, the false-alarm button, and the version stamp itself.
+
+00:11:55.109 --> 00:11:58.066
+It is the first place to look if you get stuck,
+
+00:11:58.066 --> 00:12:02.094
+and its test button runs the real crash test you saw in step 21.
+
+00:12:03.016 --> 00:12:09.382
+This is the web version — the one for iPhones, iPads, and anyone opening the app in a browser.
+
+00:12:09.382 --> 00:12:14.462
+Its Share page carries the app's two permanent links: the Android download,
+
+00:12:14.462 --> 00:12:16.832
+and this web version's own address.
+
+00:12:16.832 --> 00:12:23.808
+Tap Share this app and the phone's share sheet opens with both links already written; where there is no
+
+00:12:23.808 --> 00:12:28.211
+share sheet, Copy buttons put each link on the clipboard instead.
+
+00:12:28.211 --> 00:12:34.171
+The page also gives the Add to Home Screen steps, so an iPhone keeps it like a real app.
+
+00:12:34.171 --> 00:12:40.537
+This version keeps each person's information on their own device — and it carries the same v1.
+
+00:12:40.537 --> 00:12:42.095
+19 stamp in its header.
+
+00:12:43.016 --> 00:12:48.081
+Both links live at the app's permanent home: its own project page on GitHub.
+
+00:12:48.081 --> 00:12:51.746
+The front page explains the two choices in plain words.
+
+00:12:51.746 --> 00:12:58.410
+The Android link downloads the app itself as one plain file — no zip to open — and because it always
+
+00:12:58.410 --> 00:13:04.874
+points at the newest release, the link people already have never goes stale when the app updates.
+
+00:13:04.874 --> 00:13:08.206
+The Apple link opens the web version you just saw.
+
+00:13:08.206 --> 00:13:14.270
+Nothing about your family is stored there — it is only a download shelf for the app itself.
+
+00:13:15.183 --> 00:13:18.433
+Now the Android app — shown as labelled step cards,
+
+00:13:18.433 --> 00:13:24.806
+because there is no Android emulator in this studio; nothing here pretends to be a phone screenshot.
+
+00:13:24.806 --> 00:13:31.051
+Install it from the permanent link: tap it, the app file downloads, open the file and tap Install.
+
+00:13:31.051 --> 00:13:36.723
+If you already have an older version, install right over the top — never uninstall first,
+
+00:13:36.723 --> 00:13:38.380
+or you lose your settings.
+
+00:13:39.283 --> 00:13:42.153
+The Android app asks for fifteen permissions,
+
+00:13:42.153 --> 00:13:48.722
+and the app's Read Me explains each one: location for the map and the SOS, sensors for crash detection,
+
+00:13:48.722 --> 00:13:51.528
+texts for the SOS, notifications for alerts.
+
+00:13:51.528 --> 00:13:58.225
+Calls are only used if you turn auto-call on yourself — both auto-call settings are off unless you change
+
+00:13:58.225 --> 00:14:03.710
+them, and the battery exemption is what stops Android from killing the safety service.
+
+00:14:04.616 --> 00:14:10.589
+New since the last tour: the Android app's navigation was rebuilt around a Main Menu.
+
+00:14:10.589 --> 00:14:14.102
+The old grid of nine always-there buttons is gone.
+
+00:14:14.102 --> 00:14:18.950
+The bar at the bottom now holds just two buttons — Main Menu and Map.
+
+00:14:18.950 --> 00:14:26.328
+The Main Menu page lists all nine sections as big full-width buttons, each with a plain description: Map,
+
+00:14:26.328 --> 00:14:30.826
+Safety, Places, Contacts, Settings, Design, Draw, Log and Guide.
+
+00:14:30.826 --> 00:14:37.852
+The back button walks you home the same way every time: section, then Main Menu, then Map, then out.
+
+00:14:37.852 --> 00:14:45.019
+The Map page's old Go to list is gone — it was the same nine doors twice — and its On this page button
+
+00:14:45.019 --> 00:14:47.268
+now lists just its two sections.
+
+00:14:47.268 --> 00:14:50.360
+The Easy view switch lives on the Main Menu,
+
+00:14:50.360 --> 00:14:55.700
+and the full-screen map's title fits on one line beside a plain Done button.
+
+00:14:56.596 --> 00:15:03.321
+The Android app has the same Design page — styles, theme, accent colour with a mix-your-own picker,
+
+00:15:03.321 --> 00:15:10.113
+your photo as a backdrop, text size, large buttons and high contrast — all saved on that phone only.
+
+00:15:10.113 --> 00:15:16.634
+Its logo picker holds seven built-in logos, and changing the logo changes your home-screen icon.
+
+00:15:16.634 --> 00:15:23.427
+Some phones show the new icon after the next unlock; that wait is the phone's launcher, not the app.
+
+00:15:24.329 --> 00:15:30.713
+The Android Design page has the Logo Mixer too: pick up to four pictures, make the same six samples,
+
+00:15:30.713 --> 00:15:34.352
+and your pick joins the picker as an eighth logo, My Mix.
+
+00:15:34.352 --> 00:15:38.565
+The animated logo fades through your pictures inside the app only.
+
+00:15:38.565 --> 00:15:44.758
+And the Put it on my home screen button adds a shortcut with your mix on it — honestly labelled a
+
+00:15:44.758 --> 00:15:51.078
+shortcut, not the app's real icon, because Android only allows built-in pictures for the real icon.
+
+00:15:51.996 --> 00:15:58.387
+The Android app has the same Draw page: brushes, colours with a mix-your-own picker, undo and redo,
+
+00:15:58.387 --> 00:16:03.939
+expand full-screen, save a picture to your photos, or use the drawing as the backdrop.
+
+00:16:03.939 --> 00:16:10.460
+And it has the pad's own Light / Dark choice at the top of the page: it changes only the pad's paper,
+
+00:16:10.460 --> 00:16:16.528
+never the app theme, and never the drawing — and saved pictures use the pad colour you picked.
+
+00:16:17.429 --> 00:16:23.723
+Places, in the Android app: stand in a spot, tap Use my location, name it, and set its size.
+
+00:16:23.723 --> 00:16:29.675
+Each place has three alerts — arrive, leave, and gets close — each with its own switch.
+
+00:16:29.675 --> 00:16:36.791
+While safety monitoring is on, the phone checks its own location: a change has to show on two fixes in a
+
+00:16:36.791 --> 00:16:42.880
+row, and the same alert can't repeat within ten minutes, so GPS wobble can't spam anyone.
+
+00:16:42.880 --> 00:16:49.311
+When an alert fires, the phone texts your emergency contacts itself, with a map link, logs it,
+
+00:16:49.311 --> 00:16:50.474
+and notifies you.
+
+00:16:50.474 --> 00:16:55.742
+Every place has a Send test alert button so you can see the exact text first.
+
+00:16:56.639 --> 00:17:03.793
+Smarter crash detection, built after a real false alarm — a phone set down on a lap started the countdown.
+
+00:17:03.793 --> 00:17:07.505
+Now a hard impact starts a twenty-second watch instead.
+
+00:17:07.505 --> 00:17:12.971
+If the phone then goes still, the way a crashed phone lies, the countdown starts.
+
+00:17:12.971 --> 00:17:18.168
+If it is unlocked, the impact is cancelled at once — someone is clearly fine.
+
+00:17:18.168 --> 00:17:23.499
+If it just keeps moving normally, the watch runs out and the impact is ignored.
+
+00:17:23.499 --> 00:17:28.561
+Every decision is written in the Event Log in plain words — Impact ignored,
+
+00:17:28.561 --> 00:17:35.647
+phone kept moving — and a Crash confirmation switch on the Safety page can turn the watch off and go back
+
+00:17:35.647 --> 00:17:36.862
+to instant firing.
+
+00:17:36.862 --> 00:17:40.641
+Your own sensitivity number is never changed by the app.
+
+00:17:41.539 --> 00:17:48.616
+New since the last tour: stopping a countdown used to be hard — and a countdown you cannot stop turns a
+
+00:17:48.616 --> 00:17:50.540
+false alarm into a real SOS.
+
+00:17:50.540 --> 00:17:57.068
+The countdown screen is now built to be stopped with cold, gloved or dirty hands, in four ways.
+
+00:17:57.068 --> 00:18:02.977
+One: a giant I'M OK — STOP button fills the whole bottom half of the countdown screen.
+
+00:18:02.977 --> 00:18:09.711
+Two: the countdown's notification carries an I'm OK button you can tap from the lock screen or the
+
+00:18:09.711 --> 00:18:11.017
+notification shade.
+
+00:18:11.017 --> 00:18:18.094
+Three: pressing a volume button while the countdown runs stops it — that only works during a countdown,
+
+00:18:18.094 --> 00:18:19.743
+never at any other time.
+
+00:18:19.743 --> 00:18:26.752
+Four: a plus-30-seconds button buys more time when you can see the phone but cannot quite work it yet.
+
+00:18:26.752 --> 00:18:29.913
+Cancelling also stops the buzzing immediately.
+
+00:18:29.913 --> 00:18:35.135
+And all four roads lead to the same single cancel: once any of them is used,
+
+00:18:35.135 --> 00:18:41.869
+the SOS can never send — the send exists in exactly two places, the countdown truly reaching zero,
+
+00:18:41.869 --> 00:18:44.755
+and the SOS NOW button you press yourself.
+
+00:18:45.672 --> 00:18:48.578
+Also new: the I'm safe — false alarm button.
+
+00:18:48.578 --> 00:18:55.248
+When a real SOS has actually gone out, a notification stays on your phone carrying those exact words.
+
+00:18:55.248 --> 00:19:01.984
+Tap it, and every emergency contact gets a false-alarm message with the same information the emergency
+
+00:19:01.984 --> 00:19:06.145
+message carried — your name, the original reason, your battery,
+
+00:19:06.145 --> 00:19:12.485
+and always your location: a fresh fix when there is one, the last known fix with its age stated,
+
+00:19:12.485 --> 00:19:16.249
+or an honest Location: unknown line — never just missing.
+
+00:19:16.249 --> 00:19:22.061
+It can only ever send once, and if the phone restarts while an alert is still uncleared,
+
+00:19:22.061 --> 00:19:23.514
+the button comes back.
+
+00:19:23.514 --> 00:19:29.260
+During a countdown — before anything has gone out — the same words are simply a cancel,
+
+00:19:29.260 --> 00:19:32.628
+and nothing is sent: there is nothing to clear yet.
+
+00:19:32.628 --> 00:19:35.996
+The same round checked every message the app sends,
+
+00:19:35.996 --> 00:19:41.279
+and fixed one real defect: the low-battery text used to go out framed as an SOS.
+
+00:19:41.279 --> 00:19:45.638
+It now says plainly that it is a low battery and not an emergency.
+
+00:19:46.542 --> 00:19:51.563
+One more stop, for the moments when you cannot work the screen at all — gloves on,
+
+00:19:51.563 --> 00:19:54.869
+or something on your hands you have to wash off first.
+
+00:19:54.869 --> 00:19:57.992
+In Settings, beside the screen-button SOS controls,
+
+00:19:57.992 --> 00:20:04.238
+there is a Lock-button stop switch and a count picker — three presses is the standard setting; you can
+
+00:20:04.238 --> 00:20:05.217
+pick two to six.
+
+00:20:05.217 --> 00:20:08.156
+Turn the switch on, and during a countdown only,
+
+00:20:08.156 --> 00:20:13.300
+pressing the lock button that many times within three seconds cancels the countdown.
+
+00:20:13.300 --> 00:20:18.627
+It uses the same screen on-and-off listening as the existing screen-button SOS trigger,
+
+00:20:18.627 --> 00:20:24.260
+and while a countdown is running those presses can only cancel — they can never send an SOS.
+
+00:20:24.260 --> 00:20:30.567
+With the switch off, the feature is completely inert, and no new permission was needed for any of this.
+
+00:20:31.475 --> 00:20:37.732
+On Android, the safety service keeps running when the app is closed — that is the whole point of the
+
+00:20:37.732 --> 00:20:38.733
+Android version.
+
+00:20:38.733 --> 00:20:45.304
+A confirmed crash, a fall, a shake, or the screen-button pattern starts a loud full-screen countdown that
+
+00:20:45.304 --> 00:20:51.686
+lives in the service, not the screen — and since the last tour that countdown carries four easy stops,
+
+00:20:51.686 --> 00:20:56.191
+and a false-alarm button waits on your phone if an SOS ever does go out.
+
+00:20:56.191 --> 00:21:02.699
+If nobody answers, an SOS text with your location and battery goes to your emergency contacts by itself.
+
+00:21:02.699 --> 00:21:06.391
+The wellness check-in and the low-battery alert ride along,
+
+00:21:06.391 --> 00:21:12.398
+your settings stay saved exactly as you left them, and if Android ever kills the map's renderer,
+
+00:21:12.398 --> 00:21:15.527
+the map now heals itself instead of staying black.
+
+00:21:15.527 --> 00:21:17.529
+It is not a replacement for 911.
+
+00:21:17.529 --> 00:21:23.661
+The app has been run on a real phone since the last tour — its crash detection fired there and its
+
+00:21:23.661 --> 00:21:30.419
+low-battery alert reached its contact — and the newest stops are still waiting for their first practise run.
+
+00:21:31.315 --> 00:21:32.992
+That is the whole system.
+
+00:21:32.992 --> 00:21:37.418
+The honest limits, in plain words: the web version's crash sensor,
+
+00:21:37.418 --> 00:21:44.259
+safety timer and notifications run while the app is open — the Android app is the part that protects a
+
+00:21:44.259 --> 00:21:45.131
+closed phone.
+
+00:21:45.131 --> 00:21:52.174
+Since the last tour the Android app has been run on a real phone: its crash detection fired there and was
+
+00:21:52.174 --> 00:21:56.600
+tuned by its owner, and its low-battery alert reached its contact.
+
+00:21:56.600 --> 00:22:03.173
+The newest countdown stops and the false-alarm button are still waiting for their first real-phone
+
+00:22:03.173 --> 00:22:04.045
+practise run.
+
+00:22:04.045 --> 00:22:09.612
+Places alerts and SOS texts need cell signal, and GPS can be off by tens of metres,
+
+00:22:09.612 --> 00:22:12.093
+so bigger places alert more reliably.
+
+00:22:12.093 --> 00:22:16.117
+And no version of this app is a replacement for calling 911.
+
+00:22:16.117 --> 00:22:22.422
+Everything you saw is free and unlocked, and everyone's information stays on their own device.
