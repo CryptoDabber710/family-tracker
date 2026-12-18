@@ -1,10 +1,13 @@
 WEBVTT
 
-00:00:00.350 --> 00:00:06.939
-The Android app has the same Draw page — brushes, colours, expand full-screen, save a picture,
+00:00:00.350 --> 00:00:03.439
+The Android app asks for fifteen permissions,
 
-00:00:06.939 --> 00:00:11.706
-use as backdrop — plus the pad's own Light / Dark choice at the top.
+00:00:03.439 --> 00:00:10.509
+and the app's Read Me explains each one: location for the map and the SOS, sensors for crash detection,
 
-00:00:11.706 --> 00:00:15.071
-Saved pictures use the pad colour you've picked.
+00:00:10.509 --> 00:00:11.745
+texts for the SOS.
+
+00:00:11.745 --> 00:00:15.246
+Auto-call stays off unless you turn it on yourself.

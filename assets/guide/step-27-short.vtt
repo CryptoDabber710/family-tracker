@@ -1,10 +1,13 @@
 WEBVTT
 
-00:00:00.350 --> 00:00:05.817
-The Android app has the same Design page, and a logo picker with seven logos.
+00:00:00.350 --> 00:00:04.424
+The app's permanent home is its project page on GitHub.
 
-00:00:05.817 --> 00:00:13.058
-Changing the logo changes your home-screen icon — some phones show the new icon after the next unlock.
+00:00:04.424 --> 00:00:11.165
+The Android link downloads the raw app file — no zip — and always gives the newest version.
 
-00:00:13.058 --> 00:00:16.395
-That wait is the phone's launcher, not the app.
+00:00:11.165 --> 00:00:13.905
+The Apple link opens the web version.
+
+00:00:13.905 --> 00:00:16.720
+No family information is stored there.
